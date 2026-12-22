@@ -1,145 +1,111 @@
 import React from 'react';
 import { EDUCATION_DATA, CERTIFICATIONS } from '../data/portfolioData';
-import { 
-  GraduationCap, 
-  Award, 
-  BookOpen, 
-  CheckCircle2, 
-  MapPin, 
-  ShieldCheck,
-  FileCheck2
-} from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 export const EducationCertifications: React.FC = () => {
   return (
-    <section id="education" className="py-24 bg-stone-100/40 dark:bg-stone-950 relative border-b border-stone-200 dark:border-stone-800/80 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/80 border border-emerald-300 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-400 text-xs font-mono mb-3">
-            <GraduationCap className="w-3.5 h-3.5" />
-            <span>ACADEMIC BACKGROUND & CREDENTIALS</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-stone-900 dark:text-stone-100 tracking-tight">
-            Education & Professional Certifications
-          </h2>
-          <p className="mt-3 text-base sm:text-lg text-stone-600 dark:text-stone-400 max-w-2xl">
-            Formal undergraduate training in agricultural economics, quantitative research, and certified data engineering programs.
-          </p>
-        </div>
-
-        {/* Two-Column Grid: Education & Certifications */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* Left Column: Higher Education (7 Cols) */}
+    <section id="education" className="py-20 sm:py-24 border-b border-[var(--border-hairline)]">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Education Column */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="p-8 rounded-3xl bg-white dark:bg-stone-900/60 border border-stone-200 dark:border-stone-800 shadow-sm backdrop-blur-xl relative overflow-hidden space-y-6">
-              
-              {/* Card Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-stone-200 dark:border-stone-800">
+            <div className="space-y-2">
+              <p className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--accent-ink)]">
+                Academic Credentials
+              </p>
+              <h2 className="font-serif text-3xl sm:text-[2.15rem] font-semibold tracking-tight text-[var(--text-primary)] leading-tight">
+                Education
+              </h2>
+            </div>
+
+            <div className="border-t border-[var(--border-hairline)] pt-6 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
                 <div>
-                  <span className="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/30 text-xs font-mono font-medium mb-2 inline-block">
-                    {EDUCATION_DATA.level}
-                  </span>
-                  <h3 className="text-2xl font-bold text-stone-900 dark:text-stone-100">
+                  <h3 className="font-serif text-xl font-semibold text-[var(--text-primary)]">
                     {EDUCATION_DATA.degree}
                   </h3>
-                  <div className="text-base font-medium text-emerald-700 dark:text-emerald-400 mt-1">
-                    {EDUCATION_DATA.institution}
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-1.5 text-xs text-stone-600 dark:text-stone-400 font-mono self-start sm:self-auto bg-stone-50 dark:bg-stone-950 px-3 py-1.5 rounded-xl border border-stone-200 dark:border-stone-800 shadow-xs">
-                  <MapPin className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-500" />
-                  <span>{EDUCATION_DATA.location}</span>
-                </div>
-              </div>
-
-              {/* Coursework Block */}
-              <div className="space-y-3">
-                <h4 className="text-xs font-bold font-mono text-stone-700 dark:text-stone-300 uppercase tracking-wider flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                  <span>Relevant Specialized Coursework</span>
-                </h4>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {EDUCATION_DATA.coursework.map((course, idx) => (
-                    <div 
-                      key={idx}
-                      className="p-3 rounded-xl bg-stone-50 dark:bg-stone-950/80 border border-stone-200 dark:border-stone-800/80 flex items-center gap-2.5 text-xs text-stone-700 dark:text-stone-300 hover:border-emerald-400 dark:hover:border-emerald-800/40 transition-colors"
-                    >
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                      <span className="font-medium">{course}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Research Emphasis Note */}
-              <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-500/20 text-xs text-stone-700 dark:text-stone-300 flex items-start gap-3">
-                <FileCheck2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-semibold text-emerald-800 dark:text-emerald-300">Undergraduate Research Standing:</span> Final year lead student researcher focusing on quantitative modeling, production economics efficiency, and price volatility analytics.
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          {/* Right Column: Certifications & Training (5 Cols) */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="space-y-4">
-              <div className="flex items-center gap-2 text-xs font-bold font-mono text-stone-700 dark:text-stone-300 uppercase tracking-wider">
-                <Award className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                <span>Certifications & Specialized Training</span>
-              </div>
-
-              {CERTIFICATIONS.map((cert, idx) => (
-                <div
-                  key={idx}
-                  className="p-6 rounded-3xl bg-white dark:bg-stone-900/60 border border-stone-200 dark:border-stone-800 hover:border-emerald-400 dark:hover:border-emerald-700/40 shadow-sm hover:shadow-md transition-all space-y-3"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-950/80 border border-emerald-300 dark:border-emerald-500/30 flex items-center justify-center text-emerald-700 dark:text-emerald-400 font-mono font-bold text-xs">
-                      0{idx + 1}
-                    </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-950 text-stone-600 dark:text-stone-400 border border-stone-200 dark:border-stone-800">
-                      Verified Program
-                    </span>
-                  </div>
-
-                  <div>
-                    <h4 className="font-bold text-stone-900 dark:text-stone-100 text-base">
-                      {cert.title}
-                    </h4>
-                    <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5">
-                      {cert.issuer}
-                    </p>
-                  </div>
-
-                  <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
-                    {cert.details}
+                  <p className="text-sm text-[var(--text-secondary)] mt-0.5">
+                    {EDUCATION_DATA.institution}, {EDUCATION_DATA.location}
                   </p>
                 </div>
-              ))}
-
-              {/* Platform Verification Card */}
-              <div className="p-5 rounded-3xl bg-gradient-to-r from-stone-100 via-white to-stone-100 dark:from-stone-950 dark:via-stone-900 dark:to-stone-950 border border-stone-200 dark:border-stone-800 space-y-2 shadow-sm">
-                <div className="flex items-center gap-2 text-xs font-mono text-emerald-700 dark:text-emerald-400 font-bold">
-                  <ShieldCheck className="w-4 h-4" />
-                  <span>Quality Assurance Benchmark</span>
-                </div>
-                <p className="text-xs text-stone-700 dark:text-stone-300">
-                  Certified testing and labeling specialist on <strong className="text-stone-950 dark:text-stone-100">uTest & Prism Labeller</strong> maintaining a verified &gt;95% accuracy score across multimodal datasets.
-                </p>
+                <span className="text-xs font-medium text-[var(--accent-ink)] shrink-0">
+                  {EDUCATION_DATA.expectedCompletion || EDUCATION_DATA.level}
+                </span>
               </div>
 
+              <p className="text-sm leading-relaxed text-[var(--text-muted)] max-w-[65ch]">
+                <strong className="font-medium text-[var(--text-primary)]">Research focus: </strong>
+                {EDUCATION_DATA.researchFocus}
+              </p>
+
+              <div className="pt-2">
+                <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--text-muted)] mb-3">
+                  Relevant Coursework
+                </p>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-[var(--text-secondary)]">
+                  {EDUCATION_DATA.coursework.map((course) => (
+                    <li key={course} className="flex items-start gap-2">
+                      <span className="mt-2 h-1 w-1 rounded-full bg-[var(--accent-primary)] shrink-0" />
+                      <span>{course}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
 
-        </div>
+          {/* Certifications & Training Column */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="space-y-2">
+              <p className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                Additional Training
+              </p>
+              <h2 className="font-serif text-3xl sm:text-[2.15rem] font-semibold tracking-tight text-[var(--text-primary)] leading-tight">
+                Certifications
+              </h2>
+            </div>
 
+            <div className="divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
+              {CERTIFICATIONS.map((cert) => (
+                <div key={cert.title} className="py-5 space-y-1.5">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className="font-serif text-base font-semibold text-[var(--text-primary)]">
+                      {cert.title}
+                    </h3>
+                    {cert.period && (
+                      <span className="text-xs text-[var(--text-muted)] shrink-0 tabular-nums">
+                        {cert.period}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs font-medium text-[var(--accent-ink)]">{cert.issuer}</p>
+                  <p className="text-xs leading-relaxed text-[var(--text-muted)] pt-0.5">
+                    {cert.details}
+                  </p>
+                  {cert.credentialUrl ? (
+                    <a
+                      href={cert.credentialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 pt-1 text-xs font-medium text-[var(--accent-ink)] hover:underline"
+                    >
+                      <span>Verify credential</span>
+                      <ArrowUpRight className="h-3 w-3" />
+                    </a>
+                  ) : (
+                    <p className="pt-1 text-[11px] italic text-[var(--text-muted)]">
+                      Certificate documentation available upon request.
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+              Academic and professional references are available upon request.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );

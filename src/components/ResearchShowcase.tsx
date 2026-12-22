@@ -1,244 +1,238 @@
 import React, { useState } from 'react';
-import { RESEARCH_PROJECTS, PERSONAL_INFO } from '../data/portfolioData';
-import { 
-  GraduationCap, 
-  ArrowUpRight, 
-  CheckCircle2, 
-  BarChart2, 
-  Layers, 
-  Github, 
-  BookOpen, 
-  Lightbulb, 
-  Cpu, 
-  FileCheck 
-} from 'lucide-react';
+import { RESEARCH_PROJECTS, THESIS_CODE_SNIPPET } from '../data/portfolioData';
+import { ArrowUpRight, Copy, Check, Mail, ExternalLink } from 'lucide-react';
 
 export const ResearchShowcase: React.FC = () => {
-  const thesis = RESEARCH_PROJECTS.find(p => p.id === 'final-year-thesis') || RESEARCH_PROJECTS[0];
-  const [activeTab, setActiveTab] = useState<'methodology' | 'findings' | 'pipeline'>('methodology');
+  const thesis = RESEARCH_PROJECTS.find((p) => p.id === 'final-year-thesis') || RESEARCH_PROJECTS[0];
+  const [activeTab, setActiveTab] = useState<'methodology' | 'findings' | 'specification'>('methodology');
+  const [copiedCode, setCopiedCode] = useState(false);
+
+  const handleCopyCode = () => {
+    navigator.clipboard?.writeText(THESIS_CODE_SNIPPET).catch(() => {});
+    setCopiedCode(true);
+    setTimeout(() => setCopiedCode(false), 2200);
+  };
 
   return (
-    <section id="research" className="py-24 bg-stone-100/60 dark:bg-stone-950 relative border-b border-stone-200 dark:border-stone-800/80 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/80 border border-emerald-300 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-400 text-xs font-mono mb-3">
-            <GraduationCap className="w-3.5 h-3.5" />
-            <span>FEATURED ACADEMIC RESEARCH</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-stone-900 dark:text-stone-100 tracking-tight">
-            Empirical Economic Analysis & Predictive Modeling
+    <section id="research" className="py-20 sm:py-24 border-b border-[var(--border-hairline)]">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        {/* Section Heading */}
+        <div className="max-w-2xl mb-12 space-y-2">
+          <p className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--accent-ink)]">
+            Featured Academic Research
+          </p>
+          <h2 className="font-serif text-3xl sm:text-[2.15rem] font-semibold tracking-tight text-[var(--text-primary)] leading-tight">
+            {thesis.title}
           </h2>
-          <p className="mt-3 text-base sm:text-lg text-stone-600 dark:text-stone-400 max-w-2xl">
-            Lead Student Researcher at Department of Agricultural Economics, University of Ilorin (Final Year / 500 Level).
+          <p className="text-sm text-[var(--text-muted)]">
+            {thesis.role} · {thesis.institution} · {thesis.timeline}
           </p>
         </div>
 
-        {/* Featured Research Card */}
-        <div className="rounded-3xl bg-white dark:bg-stone-900/60 border border-stone-200 dark:border-stone-800 p-6 sm:p-10 shadow-lg dark:shadow-none backdrop-blur-xl relative overflow-hidden transition-colors">
-          
-          {/* Subtle gradient banner */}
-          <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 dark:bg-emerald-600/10 rounded-full blur-3xl pointer-events-none" />
-
-          {/* Title & Metadata Top Bar */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-stone-200 dark:border-stone-800">
-            <div className="space-y-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/30 text-xs font-mono font-medium">
-                  {thesis.subtitle}
-                </span>
-                <span className="text-xs text-stone-500 dark:text-stone-400 font-mono">
-                  {thesis.timeline}
-                </span>
+        {/* Research Dossier Sheet */}
+        <article className="border border-[var(--border-hairline)] bg-[var(--surface-elevated)] rounded-md overflow-hidden">
+          {/* Top Summary & Key Figures */}
+          <div className="p-6 sm:p-9 border-b border-[var(--border-hairline)] grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-8 space-y-4">
+              <div>
+                <h3 className="text-xs font-sans font-semibold uppercase tracking-[0.12em] text-[var(--text-muted)] mb-2">
+                  Abstract
+                </h3>
+                <p className="text-[15px] leading-[1.72] text-[var(--text-secondary)] max-w-[65ch]">
+                  {thesis.abstract}
+                </p>
               </div>
-              <h3 className="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-stone-100 leading-snug">
-                {thesis.title}
-              </h3>
-              <p className="text-sm text-stone-600 dark:text-stone-400 flex items-center gap-2">
-                <span className="text-emerald-700 dark:text-emerald-400 font-semibold">{thesis.role}</span>
-                <span>•</span>
-                <span>{thesis.institution}</span>
-              </p>
+              <div className="pt-2">
+                <h3 className="text-xs font-sans font-semibold uppercase tracking-[0.12em] text-[var(--text-muted)] mb-1.5">
+                  Research Problem
+                </h3>
+                <p className="text-sm leading-relaxed text-[var(--text-muted)] max-w-[65ch]">
+                  {thesis.problem}
+                </p>
+              </div>
             </div>
 
-            {/* Quick Metrics Badges */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {thesis.metrics.map((m, idx) => (
-                <div key={idx} className="p-3 rounded-xl bg-stone-50 dark:bg-stone-950/80 border border-stone-200 dark:border-stone-800/90 text-center shadow-sm">
-                  <div className="text-base font-mono font-bold text-emerald-600 dark:text-emerald-400">
+            {/* Clean Metadata Column */}
+            <dl className="lg:col-span-4 divide-y divide-[var(--border-hairline)] border-t lg:border-t-0 lg:border-l border-[var(--border-hairline)] lg:pl-8 text-xs">
+              {thesis.metrics.map((m) => (
+                <div key={m.label} className="py-3 first:pt-3 lg:first:pt-0 flex items-baseline justify-between gap-4">
+                  <dt className="text-[var(--text-muted)]">{m.label}</dt>
+                  <dd className="font-mono font-medium text-[var(--text-primary)] tabular-nums text-right">
                     {m.value}
-                  </div>
-                  <div className="text-[10px] text-stone-600 dark:text-stone-400 font-medium mt-0.5">
-                    {m.label}
-                  </div>
+                  </dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
 
-          {/* Research Abstract Box */}
-          <div className="my-8 p-6 rounded-2xl bg-stone-50/80 dark:bg-stone-950/90 border border-stone-200 dark:border-stone-800/90 space-y-3">
-            <div className="flex items-center gap-2 text-xs font-mono text-emerald-700 dark:text-emerald-400 font-semibold uppercase tracking-wider">
-              <BookOpen className="w-4 h-4" />
-              <span>Research Abstract & Objective</span>
-            </div>
-            <p className="text-stone-700 dark:text-stone-300 text-sm sm:text-base leading-relaxed text-justify sm:text-left">
-              {thesis.abstract}
-            </p>
-          </div>
-
-          {/* Tabbed In-Depth View: Methodology / Key Findings / Technical Pipeline */}
-          <div className="space-y-6">
-            
-            {/* Tabs Selector */}
-            <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 dark:border-stone-800 pb-3">
-              <button
-                onClick={() => setActiveTab('methodology')}
-                className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center gap-2 ${
-                  activeTab === 'methodology'
-                    ? 'bg-emerald-600 text-white shadow-md'
-                    : 'bg-stone-100 dark:bg-stone-900 text-stone-700 dark:text-stone-400 hover:text-stone-950 dark:hover:text-stone-200 hover:bg-stone-200 dark:hover:bg-stone-800'
-                }`}
-              >
-                <Layers className="w-3.5 h-3.5" />
-                <span>Methodology & Data Prep</span>
-              </button>
-
-              <button
-                onClick={() => setActiveTab('findings')}
-                className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center gap-2 ${
-                  activeTab === 'findings'
-                    ? 'bg-emerald-600 text-white shadow-md'
-                    : 'bg-stone-100 dark:bg-stone-900 text-stone-700 dark:text-stone-400 hover:text-stone-950 dark:hover:text-stone-200 hover:bg-stone-200 dark:hover:bg-stone-800'
-                }`}
-              >
-                <Lightbulb className="w-3.5 h-3.5" />
-                <span>Empirical Findings & Policy</span>
-              </button>
-
-              <button
-                onClick={() => setActiveTab('pipeline')}
-                className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center gap-2 ${
-                  activeTab === 'pipeline'
-                    ? 'bg-emerald-600 text-white shadow-md'
-                    : 'bg-stone-100 dark:bg-stone-900 text-stone-700 dark:text-stone-400 hover:text-stone-950 dark:hover:text-stone-200 hover:bg-stone-200 dark:hover:bg-stone-800'
-                }`}
-              >
-                <Cpu className="w-3.5 h-3.5" />
-                <span>Econometric Formulas & Stacks</span>
-              </button>
-            </div>
-
-            {/* Tab 1: Methodology */}
-            {activeTab === 'methodology' && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {thesis.methodology.map((step, idx) => (
-                  <div 
-                    key={idx}
-                    className="p-4 rounded-xl bg-stone-50 dark:bg-stone-950/70 border border-stone-200 dark:border-stone-800 flex items-start gap-3.5"
+          {/* Tabbed Details */}
+          <div className="px-6 sm:px-9 pt-4">
+            <div
+              role="tablist"
+              aria-label="Thesis research details"
+              className="flex flex-wrap gap-x-7 gap-y-2 border-b border-[var(--border-hairline)]"
+            >
+              {[
+                { id: 'methodology', label: 'Methodology' },
+                { id: 'findings', label: 'Findings & Limitations' },
+                { id: 'specification', label: 'Model & Python Code' },
+              ].map((tab) => {
+                const isActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveTab(tab.id as typeof activeTab)}
+                    className={`relative pb-3 text-sm transition-colors cursor-pointer ${
+                      isActive
+                        ? 'font-medium text-[var(--text-primary)]'
+                        : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                    }`}
                   >
-                    <div className="w-6 h-6 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-500/30 flex items-center justify-center text-xs font-mono font-bold shrink-0 mt-0.5">
-                      {idx + 1}
-                    </div>
-                    <p className="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
-                      {step}
-                    </p>
-                  </div>
+                    {tab.label}
+                    {isActive && (
+                      <span className="absolute inset-x-0 bottom-[-1px] h-[2px] bg-[var(--accent-primary)]" />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Tab Panels */}
+          <div className="p-6 sm:p-9">
+            {activeTab === 'methodology' && (
+              <ol className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5">
+                {thesis.methodology.map((step, idx) => (
+                  <li key={idx} className="flex items-start gap-3.5">
+                    <span className="font-mono text-xs text-[var(--accent-ink)] tabular-nums pt-0.5 shrink-0">
+                      0{idx + 1}.
+                    </span>
+                    <p className="text-sm leading-relaxed text-[var(--text-secondary)]">{step}</p>
+                  </li>
                 ))}
-              </div>
+              </ol>
             )}
 
-            {/* Tab 2: Findings */}
             {activeTab === 'findings' && (
-              <div className="space-y-4">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="space-y-6">
+                <ul className="divide-y divide-[var(--border-hairline)]">
                   {thesis.keyFindings.map((finding, idx) => (
-                    <div 
-                      key={idx}
-                      className="p-5 rounded-2xl bg-stone-50 dark:bg-stone-950/70 border border-stone-200 dark:border-stone-800 hover:border-emerald-400 dark:hover:border-emerald-800/40 space-y-3 shadow-sm"
-                    >
-                      <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-mono text-xs font-bold">
-                        <CheckCircle2 className="w-4 h-4" />
-                        <span>Insight 0{idx + 1}</span>
-                      </div>
-                      <p className="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
+                    <li key={idx} className="py-4 first:pt-0 flex items-start gap-4">
+                      <span className="font-mono text-xs text-[var(--accent-ink)] tabular-nums pt-0.5 shrink-0">
+                        Finding {idx + 1}
+                      </span>
+                      <p className="text-sm leading-relaxed text-[var(--text-secondary)] max-w-[68ch]">
                         {finding}
                       </p>
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ul>
 
-                <div className="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-500/20 text-xs sm:text-sm text-stone-800 dark:text-stone-300 flex items-start gap-3">
-                  <FileCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                  <div>
-                    <span className="font-semibold text-emerald-800 dark:text-emerald-300">Policy Recommendation for Farm Managers:</span> Authored practical recommendations emphasizing optimal input ratio balancing to prevent diminishing marginal returns, alongside micro-warehouse storage adoption to mitigate cyclical post-harvest grain price collapses.
+                {thesis.caveat && (
+                  <div className="p-4 rounded-sm bg-[var(--surface-subtle)] border-l-2 border-[var(--border-strong)] text-xs leading-relaxed text-[var(--text-muted)]">
+                    <strong className="font-semibold text-[var(--text-primary)]">Methodological note: </strong>
+                    {thesis.caveat}
                   </div>
-                </div>
+                )}
               </div>
             )}
 
-            {/* Tab 3: Pipeline & Econometric Formulation */}
-            {activeTab === 'pipeline' && (
-              <div className="space-y-4">
-                <div className="p-5 rounded-2xl bg-stone-900 dark:bg-stone-950/90 border border-stone-800 font-mono text-xs text-stone-200 space-y-3">
-                  <div className="text-emerald-400 font-bold text-xs uppercase tracking-wider">
-                    // Mathematical Model Specification (Cobb-Douglas Production Formulation)
-                  </div>
-                  <div className="p-3 rounded-lg bg-stone-950 text-emerald-300 border border-stone-800 text-xs sm:text-sm overflow-x-auto">
-                    <code>ln(Y) = β₀ + β₁ ln(Fertilizer) + β₂ ln(Labor) + β₃ ln(Capital) + β₄ (Rainfall) + ε</code>
-                  </div>
-                  <div className="text-stone-400 text-[11px] leading-relaxed">
-                    Where <span className="text-stone-200">Y</span> represents total crop output (tons), <span className="text-stone-200">β₁ - β₄</span> represent output elasticities of production, and <span className="text-stone-200">ε</span> is the stochastic disturbance term. Evaluated using Ordinary Least Squares (OLS) regression with heteroskedasticity-robust standard errors.
-                  </div>
+            {activeTab === 'specification' && (
+              <div className="space-y-6">
+                <div className="p-5 rounded-sm bg-[var(--surface-subtle)] border border-[var(--border-hairline)] space-y-2">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]">
+                    Log-Linearized Cobb-Douglas Specification
+                  </p>
+                  <p className="font-mono text-xs sm:text-sm text-[var(--text-primary)] overflow-x-auto py-1">
+                    ln(Y) = β₀ + β₁·ln(Fertilizer) + β₂·ln(Labor) + β₃·ln(Capital) + β₄·Rainfall + ε
+                  </p>
+                  <p className="text-xs leading-relaxed text-[var(--text-muted)] max-w-[70ch]">
+                    Estimated via Ordinary Least Squares with heteroskedasticity-robust (HC3) standard errors. Coefficients β₁–β₃ represent input output elasticities; β₄ measures the semi-elasticity of yield with respect to rainfall (mm).
+                  </p>
                 </div>
 
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {thesis.tools.map((tool, idx) => (
-                    <span 
-                      key={idx}
-                      className="px-3 py-1 rounded-lg bg-stone-100 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-xs font-mono text-emerald-700 dark:text-emerald-300"
-                    >
-                      {tool}
+                <div className="rounded-sm border border-[var(--border-hairline)] overflow-hidden">
+                  <div className="flex items-center justify-between px-4 py-2.5 bg-[var(--surface-subtle)] border-b border-[var(--border-hairline)] text-xs">
+                    <span className="font-mono text-[var(--text-muted)]">
+                      estimation_pipeline.py <span className="opacity-70">(Reference statsmodels snippet)</span>
                     </span>
-                  ))}
+                    <button
+                      type="button"
+                      onClick={handleCopyCode}
+                      className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                    >
+                      {copiedCode ? (
+                        <>
+                          <Check className="h-3.5 w-3.5 text-[var(--accent-ink)]" />
+                          <span className="text-[var(--accent-ink)]">Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                  <pre className="p-4 overflow-x-auto text-xs leading-relaxed font-mono bg-[#181815] text-[#ebe7df]">
+                    <code>{THESIS_CODE_SNIPPET}</code>
+                  </pre>
+                </div>
+
+                <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-[var(--text-muted)]">
+                  <span className="font-medium text-[var(--text-primary)]">Stack:</span>
+                  {thesis.tools.join(' · ')}
                 </div>
               </div>
             )}
-
           </div>
 
-          {/* Research Card Bottom Strip */}
-          <div className="mt-8 pt-6 border-t border-stone-200 dark:border-stone-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-2 text-xs text-stone-600 dark:text-stone-400 font-mono">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400"></span>
-              <span>Conducted at Department of Agricultural Economics, University of Ilorin</span>
-            </div>
-
-            <div className="flex items-center gap-3">
+          {/* Honest Artifact Bar */}
+          <div className="px-6 sm:px-9 py-4 bg-[var(--surface-subtle)]/70 border-t border-[var(--border-hairline)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
+            <p className="text-[var(--text-muted)]">{thesis.artifactNote}</p>
+            <div className="flex flex-wrap items-center gap-4 shrink-0">
+              {thesis.reportUrl && (
+                <a
+                  href={thesis.reportUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-medium text-[var(--accent-ink)] hover:underline"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  <span>Read Report PDF</span>
+                </a>
+              )}
+              {thesis.repoUrl && (
+                <a
+                  href={thesis.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-medium text-[var(--accent-ink)] hover:underline"
+                >
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <span>View Repository</span>
+                </a>
+              )}
               <a
-                href={PERSONAL_INFO.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-stone-100 dark:bg-stone-900 hover:bg-stone-200 dark:hover:bg-stone-800 border border-stone-300 dark:border-stone-800 text-stone-800 dark:text-stone-200 text-xs font-semibold transition-all shadow-sm"
+                href="#contact"
+                className="inline-flex items-center gap-1.5 font-medium text-[var(--accent-ink)] hover:underline"
               >
-                <Github className="w-3.5 h-3.5" />
-                <span>GitHub Repositories</span>
-                <ArrowUpRight className="w-3 h-3 text-stone-400 dark:text-stone-500" />
+                <Mail className="h-3.5 w-3.5" />
+                <span>Request Research Brief</span>
               </a>
-
               <a
                 href="#lab"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow transition-all"
+                className="inline-flex items-center gap-1 font-medium text-[var(--text-primary)] hover:text-[var(--accent-ink)]"
               >
-                <BarChart2 className="w-3.5 h-3.5" />
-                <span>Explore Interactive Model</span>
+                <span>Open Model Simulator</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </div>
           </div>
-
-        </div>
-
+        </article>
       </div>
     </section>
   );
