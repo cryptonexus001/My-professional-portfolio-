@@ -1,220 +1,152 @@
 import React, { useState } from 'react';
-import { SKILL_CATEGORIES } from '../data/portfolioData';
-import { 
-  BarChart3, 
-  Database, 
-  Cpu, 
-  Target, 
-  Sparkles, 
-  Search, 
-  Layers, 
-  Code
-} from 'lucide-react';
+import { SKILL_CATEGORIES, SkillTier } from '../data/portfolioData';
+import { Search } from 'lucide-react';
 
 export const Skills: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  const getCategoryIcon = (category: string) => {
-    switch (category) {
-      case 'analysis':
-        return <BarChart3 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />;
-      case 'engineering':
-        return <Database className="w-4 h-4 text-teal-600 dark:text-teal-400" />;
-      case 'tools':
-        return <Cpu className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />;
-      case 'competencies':
-        return <Target className="w-4 h-4 text-amber-600 dark:text-amber-400" />;
+  const filteredCategories = SKILL_CATEGORIES.filter(
+    (cat) => selectedCategory === 'all' || cat.category === selectedCategory
+  );
+
+  const tierStyle = (tier: SkillTier) => {
+    switch (tier) {
+      case 'Core':
+        return 'text-[var(--accent-ink)] bg-[var(--accent-soft)] border-[var(--accent-primary)]/25';
+      case 'Proficient':
+        return 'text-[var(--text-secondary)] bg-[var(--surface-subtle)] border-[var(--border-hairline)]';
       default:
-        return <Layers className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />;
+        return 'text-[var(--text-muted)] bg-transparent border-[var(--border-hairline)]';
     }
   };
 
-  const filteredCategories = SKILL_CATEGORIES.filter((cat) => {
-    if (selectedCategory !== 'all' && cat.category !== selectedCategory) {
-      return false;
-    }
-    return true;
-  });
-
   return (
-    <section id="skills" className="py-24 bg-white dark:bg-stone-900/50 relative border-b border-stone-200 dark:border-stone-800/80 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/80 border border-emerald-300 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-400 text-xs font-mono mb-3">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>TECHNICAL SKILLS & TOOLING</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-stone-900 dark:text-stone-100 tracking-tight">
-            Data Science, Econometrics & AI Data Stacks
-          </h2>
-          <p className="mt-3 text-base sm:text-lg text-stone-600 dark:text-stone-400 max-w-2xl">
-            A comprehensive matrix of technical tools, analytical frameworks, and research competencies applied across academic and industry datasets.
-          </p>
-        </div>
-
-        {/* Filter Bar & Search */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-10 pb-6 border-b border-stone-200 dark:border-stone-800">
-          
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <button
-              onClick={() => setSelectedCategory('all')}
-              id="filter-skills-all"
-              className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                selectedCategory === 'all'
-                  ? 'bg-emerald-600 text-white shadow-md shadow-emerald-700/20 dark:shadow-emerald-950/50'
-                  : 'bg-stone-100 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200 hover:bg-stone-200/70 dark:hover:bg-stone-800'
-              }`}
-            >
-              All Capabilities
-            </button>
-            {SKILL_CATEGORIES.map((cat) => (
-              <button
-                key={cat.category}
-                id={`filter-skills-${cat.category}`}
-                onClick={() => setSelectedCategory(cat.category)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                  selectedCategory === cat.category
-                    ? 'bg-emerald-600 text-white shadow-md shadow-emerald-700/20 dark:shadow-emerald-950/50'
-                    : 'bg-stone-100 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200 hover:bg-stone-200/70 dark:hover:bg-stone-800'
-              }`}
-              >
-                {getCategoryIcon(cat.category)}
-                <span>{cat.title.split('&')[0].trim()}</span>
-              </button>
-            ))}
+    <section
+      id="skills"
+      className="py-20 sm:py-24 bg-[var(--surface-subtle)]/40 border-b border-[var(--border-hairline)]"
+    >
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div className="max-w-xl space-y-2">
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--accent-ink)]">
+              Technical Capabilities
+            </p>
+            <h2 className="font-serif text-3xl sm:text-[2.15rem] font-semibold tracking-tight text-[var(--text-primary)] leading-tight">
+              Skills &amp; Analytical Stack
+            </h2>
+            <p className="text-xs text-[var(--text-muted)]">
+              Grouped honestly by current depth: Core (daily use), Proficient (project-tested), and Working Knowledge.
+            </p>
           </div>
 
-          {/* Quick Search */}
           <div className="relative w-full md:w-64">
-            <Search className="w-4 h-4 text-stone-400 dark:text-stone-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="h-3.5 w-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
-              placeholder="Search skill (e.g. Pandas, SQL)..."
+              placeholder="Filter skills or tools..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-stone-50 dark:bg-stone-950/80 border border-stone-300 dark:border-stone-800 rounded-xl text-xs text-stone-900 dark:text-stone-200 placeholder-stone-400 dark:placeholder-stone-500 focus:outline-none focus:border-emerald-500 transition-colors shadow-inner"
+              aria-label="Filter skills or tools"
+              className="w-full h-9 pl-9 pr-3 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-elevated)] text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-primary)]"
             />
           </div>
-
         </div>
 
-        {/* Skill Category Blocks */}
-        <div className="space-y-12">
-          {filteredCategories.map((categoryBlock) => {
-            const matchingSkills = categoryBlock.skills.filter((skill) => {
-              if (!searchQuery.trim()) return true;
-              const query = searchQuery.toLowerCase();
-              return (
-                skill.name.toLowerCase().includes(query) ||
-                skill.description.toLowerCase().includes(query) ||
-                skill.tags.some((t) => t.toLowerCase().includes(query))
-              );
-            });
-
-            if (matchingSkills.length === 0) return null;
-
+        {/* Category Underline Tabs */}
+        <div className="flex flex-wrap gap-x-6 gap-y-2 border-b border-[var(--border-hairline)] mb-10">
+          <button
+            type="button"
+            id="filter-skills-all"
+            onClick={() => setSelectedCategory('all')}
+            className={`relative pb-3 text-xs sm:text-sm transition-colors cursor-pointer ${
+              selectedCategory === 'all'
+                ? 'font-medium text-[var(--text-primary)]'
+                : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+            }`}
+          >
+            All Domains
+            {selectedCategory === 'all' && (
+              <span className="absolute inset-x-0 bottom-[-1px] h-[2px] bg-[var(--accent-primary)]" />
+            )}
+          </button>
+          {SKILL_CATEGORIES.map((cat) => {
+            const isActive = selectedCategory === cat.category;
             return (
-              <div key={categoryBlock.category} className="space-y-4">
-                
-                {/* Category Header */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-stone-200 dark:border-stone-800/80">
-                  <div className="flex items-center gap-2.5">
-                    <div className="p-2 rounded-lg bg-stone-100 dark:bg-stone-950 border border-stone-200 dark:border-stone-800">
-                      {getCategoryIcon(categoryBlock.category)}
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-bold text-stone-900 dark:text-stone-100">
-                        {categoryBlock.title}
-                      </h3>
-                      <p className="text-xs text-stone-600 dark:text-stone-400">
-                        {categoryBlock.description}
-                      </p>
-                    </div>
-                  </div>
-                  <span className="text-xs font-mono text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 rounded-md border border-emerald-200 dark:border-emerald-500/20 self-start sm:self-auto font-medium">
-                    {matchingSkills.length} competencies
-                  </span>
-                </div>
-
-                {/* Skill Cards Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {matchingSkills.map((skill, idx) => (
-                    <div
-                      key={idx}
-                      className="p-5 rounded-2xl bg-stone-50/80 dark:bg-stone-950/80 border border-stone-200 dark:border-stone-800/90 hover:border-emerald-500/50 dark:hover:border-emerald-700/50 hover:bg-white dark:hover:bg-stone-900/90 shadow-sm hover:shadow-md transition-all group flex flex-col justify-between"
-                    >
-                      <div>
-                        {/* Top: Skill Title & Level */}
-                        <div className="flex items-start justify-between gap-2 mb-2">
-                          <h4 className="font-bold text-stone-900 dark:text-stone-100 text-sm group-hover:text-emerald-600 dark:group-hover:text-emerald-300 transition-colors">
-                            {skill.name}
-                          </h4>
-                          <span className={`text-[10px] font-mono px-2 py-0.5 rounded border shrink-0 ${
-                            skill.level === 'Expert'
-                              ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-500/40'
-                              : 'bg-stone-200 dark:bg-stone-900 text-stone-700 dark:text-stone-300 border-stone-300 dark:border-stone-700'
-                          }`}>
-                            {skill.level}
-                          </span>
-                        </div>
-
-                        {/* Description */}
-                        <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed mb-4">
-                          {skill.description}
-                        </p>
-                      </div>
-
-                      {/* Tags */}
-                      <div className="pt-3 border-t border-stone-200 dark:border-stone-800/80 flex flex-wrap gap-1.5">
-                        {skill.tags.map((tag, tIdx) => (
-                          <span
-                            key={tIdx}
-                            className="text-[10px] font-mono px-2 py-0.5 rounded bg-stone-200/70 dark:bg-stone-900 text-stone-700 dark:text-stone-300 border border-stone-300/70 dark:border-stone-800 group-hover:border-stone-400 dark:group-hover:border-stone-700 transition-colors"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-
-                    </div>
-                  ))}
-                </div>
-
-              </div>
+              <button
+                key={cat.category}
+                type="button"
+                id={`filter-skills-${cat.category}`}
+                onClick={() => setSelectedCategory(cat.category)}
+                className={`relative pb-3 text-xs sm:text-sm transition-colors cursor-pointer ${
+                  isActive
+                    ? 'font-medium text-[var(--text-primary)]'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                {cat.title}
+                {isActive && (
+                  <span className="absolute inset-x-0 bottom-[-1px] h-[2px] bg-[var(--accent-primary)]" />
+                )}
+              </button>
             );
           })}
         </div>
 
-        {/* Skill Stacks Summary Footer Strip */}
-        <div className="mt-12 p-6 rounded-2xl bg-gradient-to-r from-stone-100 via-stone-50 to-stone-100 dark:from-stone-950 dark:via-stone-900 dark:to-stone-950 border border-stone-200 dark:border-stone-800 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-950/80 border border-emerald-300 dark:border-emerald-500/30 flex items-center justify-center text-emerald-700 dark:text-emerald-400 font-mono font-bold text-lg shrink-0 shadow-inner">
-              <Code className="w-6 h-6" />
-            </div>
-            <div>
-              <h4 className="font-bold text-stone-900 dark:text-stone-100 text-sm">
-                Python & SQL Data Processing Pipeline
-              </h4>
-              <p className="text-xs text-stone-600 dark:text-stone-400">
-                Reproducible code in Jupyter Notebooks & Google Colab with Git version control.
-              </p>
-            </div>
-          </div>
-          
-          <div className="flex items-center gap-3 w-full md:w-auto justify-end">
-            <a
-              href="#lab"
-              className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow transition-all"
-            >
-              Interactive Data Lab →
-            </a>
-          </div>
-        </div>
+        {/* Compact 2x2 Editorial Matrix */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-12">
+          {filteredCategories.map((categoryBlock) => {
+            const query = searchQuery.trim().toLowerCase();
+            const matching = categoryBlock.skills.filter((skill) => {
+              if (!query) return true;
+              return (
+                skill.name.toLowerCase().includes(query) ||
+                skill.summary.toLowerCase().includes(query) ||
+                skill.tools.some((t) => t.toLowerCase().includes(query))
+              );
+            });
 
+            if (matching.length === 0) return null;
+
+            return (
+              <div key={categoryBlock.category} className="space-y-3">
+                <div className="pb-2 border-b border-[var(--border-strong)]">
+                  <h3 className="font-serif text-lg font-semibold text-[var(--text-primary)]">
+                    {categoryBlock.title}
+                  </h3>
+                  <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                    {categoryBlock.description}
+                  </p>
+                </div>
+
+                <ul className="divide-y divide-[var(--border-hairline)]">
+                  {matching.map((skill) => (
+                    <li key={skill.name} className="py-3.5 space-y-1">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-sm font-medium text-[var(--text-primary)]">
+                          {skill.name}
+                        </span>
+                        <span
+                          className={`text-[11px] font-medium px-2 py-0.5 rounded-sm border shrink-0 ${tierStyle(
+                            skill.tier
+                          )}`}
+                        >
+                          {skill.tier}
+                        </span>
+                      </div>
+                      <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                        {skill.summary}
+                      </p>
+                      <p className="text-[11px] font-mono text-[var(--text-secondary)]">
+                        {skill.tools.join(' · ')}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

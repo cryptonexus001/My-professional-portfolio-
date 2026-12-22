@@ -2,12 +2,175 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-paper: var(--surface-canvas);
+  --color-surface: var(--surface-elevated);
+  --color-subtle: var(--surface-subtle);
+  --color-line: var(--border-hairline);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-forest: var(--accent-primary);
+  --color-forest-hover: var(--accent-hover);
+  --color-forest-soft: var(--accent-soft);
+  --color-forest-ink: var(--accent-ink);
+}
+
+:root {
+  --surface-canvas: #faf9f6;
+  --surface-elevated: #ffffff;
+  --surface-subtle: #f2f0ea;
+  --border-hairline: #e2dfd7;
+  --border-strong: #c8c3b8;
+  --text-primary: #1a1917;
+  --text-secondary: #3f3d38;
+  --text-muted: #66635c;
+  --accent-primary: #14532d;
+  --accent-hover: #0f3f22;
+  --accent-soft: #eef4f0;
+  --accent-ink: #14532d;
+}
+
+.dark {
+  --surface-canvas: #121210;
+  --surface-elevated: #1a1916;
+  --surface-subtle: #22211d;
+  --border-hairline: #2e2c27;
+  --border-strong: #434039;
+  --text-primary: #f2efe9;
+  --text-secondary: #d4d0c7;
+  --text-muted: #9e998e;
+  --accent-primary: #34d399;
+  --accent-hover: #6ee7b7;
+  --accent-soft: #13251d;
+  --accent-ink: #6ee7b7;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
   }
 
   body {
-    @apply transition-colors duration-200 antialiased;
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    transition: background-color 0.2s ease, color 0.2s ease;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial Range Input */
+input[type="range"].dossier-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--border-strong);
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+input[type="range"].dossier-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--accent-primary);
+  border: 2px solid var(--surface-elevated);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  transition: transform 0.12s ease;
+}
+
+input[type="range"].dossier-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].dossier-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--accent-primary);
+  border: 2px solid var(--surface-elevated);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Clean standalone CV print styles */
+@media print {
+  @page {
+    margin: 0.55in;
+    size: A4 portrait;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 10pt;
+  }
+
+  body.cv-modal-open .portfolio-shell {
+    display: none !important;
+  }
+
+  .cv-print-root {
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .cv-print-dialog {
+    max-width: none !important;
+    max-height: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  .cv-print-body {
+    overflow: visible !important;
+    padding: 0 !important;
+    color: #111111 !important;
+  }
+
+  .cv-print-body a {
+    color: #14532d !important;
+    text-decoration: none !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }

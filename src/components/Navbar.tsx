@@ -1,232 +1,160 @@
 import React, { useState, useEffect } from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { ThemeToggle } from './ThemeToggle';
-import { 
-  FileText, 
-  Github, 
-  Linkedin, 
-  Mail, 
-  Menu, 
-  X, 
-  ChevronRight
-} from 'lucide-react';
+import { FileText, Menu, X } from 'lucide-react';
 
 interface NavbarProps {
   onOpenResume: () => void;
 }
 
+const NAV_LINKS = [
+  { name: 'About', href: '#about', id: 'about' },
+  { name: 'Research', href: '#research', id: 'research' },
+  { name: 'Projects', href: '#projects', id: 'projects' },
+  { name: 'Experience', href: '#experience', id: 'experience' },
+  { name: 'Contact', href: '#contact', id: 'contact' },
+];
+
 export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('hero');
+  const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 30) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      setIsScrolled(window.scrollY > 16);
 
-      const sections = ['hero', 'about', 'skills', 'research', 'projects', 'lab', 'experience', 'education', 'contact'];
-      const current = sections.find(section => {
-        const el = document.getElementById(section);
+      const trackedIds = ['about', 'research', 'projects', 'experience', 'contact'];
+      let current = '';
+      for (const id of trackedIds) {
+        const el = document.getElementById(id);
         if (el) {
           const rect = el.getBoundingClientRect();
-          return rect.top <= 140 && rect.bottom >= 140;
+          if (rect.top <= 160 && rect.bottom >= 160) {
+            current = id;
+            break;
+          }
         }
-        return false;
-      });
-      if (current) {
-        setActiveSection(current);
       }
+      setActiveSection(current);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Thesis Research', href: '#research' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Econometric Lab', href: '#lab' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Education', href: '#education' },
-    { name: 'Contact', href: '#contact' },
-  ];
-
   return (
-    <header 
+    <header
       id="main-navbar"
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled 
-          ? 'bg-white/90 dark:bg-stone-950/85 backdrop-blur-md border-b border-stone-200 dark:border-stone-800/80 py-3 shadow-md dark:shadow-lg dark:shadow-black/20' 
-          : 'bg-transparent py-5'
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 print:hidden ${
+        isScrolled
+          ? 'bg-[var(--surface-canvas)]/95 backdrop-blur-sm border-b border-[var(--border-hairline)]'
+          : 'bg-[var(--surface-canvas)] border-b border-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Brand / Logo */}
-          <a 
-            href="#hero" 
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="flex h-16 items-center justify-between gap-4">
+          {/* Identity */}
+          <a
+            href="#hero"
             id="nav-logo-link"
-            className="flex items-center gap-3 group"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="flex items-center gap-3 group shrink-0"
           >
-            <div className="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950 border border-emerald-500/30 flex items-center justify-center text-emerald-700 dark:text-emerald-400 font-mono font-bold text-lg group-hover:border-emerald-500 group-hover:scale-105 transition-all shadow-inner">
-              HA
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-bold tracking-tight text-stone-900 dark:text-stone-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors text-base">
-                  {PERSONAL_INFO.name}
-                </span>
-                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/30">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse mr-1.5"></span>
-                  Open to Roles
-                </span>
-              </div>
-              <p className="text-xs text-stone-500 dark:text-stone-400 font-mono tracking-tight hidden sm:block">
-                Data Analyst & Econometric Researcher
-              </p>
+            <span className="flex h-9 w-9 items-center justify-center rounded-sm bg-[var(--accent-primary)] text-[var(--surface-canvas)] dark:text-[#121210] font-serif font-semibold text-sm tracking-wide">
+              {PERSONAL_INFO.monogram}
+            </span>
+            <div className="leading-tight">
+              <span className="block font-serif text-base font-semibold tracking-tight text-[var(--text-primary)] group-hover:text-[var(--accent-ink)] transition-colors">
+                {PERSONAL_INFO.name}
+              </span>
+              <span className="hidden sm:block text-[11px] text-[var(--text-muted)]">
+                Agricultural Economics &amp; Data Analysis
+              </span>
             </div>
           </a>
 
-          {/* Desktop Nav Items */}
-          <nav className="hidden lg:flex items-center gap-1 bg-stone-100/90 dark:bg-stone-900/60 p-1.5 rounded-full border border-stone-200 dark:border-stone-800/80 shadow-sm">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.href.substring(1);
+          {/* Primary Navigation (5 concise items) */}
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.id;
               return (
                 <a
-                  key={link.name}
+                  key={link.id}
                   href={link.href}
-                  id={`nav-link-${link.name.toLowerCase().replace(/\s+/g, '-')}`}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
-                    isActive 
-                      ? 'bg-emerald-600 text-white shadow-sm font-semibold' 
-                      : 'text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-stone-100 hover:bg-stone-200/70 dark:hover:bg-stone-800/50'
+                  id={`nav-link-${link.id}`}
+                  className={`relative py-1 text-sm transition-colors ${
+                    isActive
+                      ? 'font-medium text-[var(--text-primary)]'
+                      : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   {link.name}
+                  {isActive && (
+                    <span className="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-[var(--accent-primary)]" />
+                  )}
                 </a>
               );
             })}
           </nav>
 
-          {/* Actions & Profiles */}
-          <div className="hidden sm:flex items-center gap-2">
-            {/* Dark Mode Toggle Button */}
+          {/* Utility Actions */}
+          <div className="flex items-center gap-2.5 shrink-0">
             <ThemeToggle />
 
-            <a
-              href={PERSONAL_INFO.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              id="nav-github-btn"
-              title="GitHub Profile (@cryptonexus001)"
-              className="w-9 h-9 rounded-xl bg-stone-100 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-stone-700 dark:text-stone-300 hover:text-stone-950 dark:hover:text-white hover:border-stone-400 dark:hover:border-stone-700 hover:bg-stone-200 dark:hover:bg-stone-800 flex items-center justify-center transition-all shadow-sm"
-            >
-              <Github className="w-4 h-4" />
-            </a>
-
-            <a
-              href={PERSONAL_INFO.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              id="nav-linkedin-btn"
-              title="LinkedIn Profile"
-              className="w-9 h-9 rounded-xl bg-stone-100 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-stone-700 dark:text-stone-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-400 dark:hover:border-emerald-800/50 hover:bg-stone-200 dark:hover:bg-stone-800 flex items-center justify-center transition-all shadow-sm"
-            >
-              <Linkedin className="w-4 h-4" />
-            </a>
-
             <button
+              type="button"
               onClick={onOpenResume}
               id="nav-resume-btn"
-              className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs shadow-md shadow-emerald-700/20 dark:shadow-emerald-950/50 hover:shadow-emerald-600/30 transition-all cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-md border border-[var(--accent-primary)] bg-[var(--accent-primary)] text-[var(--surface-canvas)] dark:text-[#121210] text-xs font-medium tracking-wide transition-colors hover:bg-[var(--accent-hover)] hover:border-[var(--accent-hover)] cursor-pointer"
             >
-              <FileText className="w-3.5 h-3.5" />
-              <span>Resume / CV</span>
+              <FileText className="h-3.5 w-3.5" />
+              <span>Curriculum Vitae</span>
             </button>
-          </div>
 
-          {/* Mobile menu toggle */}
-          <div className="flex items-center gap-2 lg:hidden">
-            <ThemeToggle />
             <button
-              onClick={onOpenResume}
-              id="nav-mobile-resume-trigger"
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-medium sm:hidden"
-            >
-              <FileText className="w-3.5 h-3.5" />
-              <span>CV</span>
-            </button>
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
               id="nav-mobile-menu-toggle"
-              aria-label="Toggle menu"
-              className="p-2 rounded-lg bg-stone-100 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-stone-700 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white"
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
+              className="inline-flex md:hidden h-9 w-9 items-center justify-center rounded-md border border-[var(--border-hairline)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] cursor-pointer"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Dropdown */}
+        {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden mt-3 pt-3 pb-4 px-3 border border-stone-200 dark:border-stone-800/80 bg-white/95 dark:bg-stone-950/95 backdrop-blur-xl rounded-2xl shadow-xl">
-            <div className="flex flex-col gap-1">
-              {navLinks.map((link) => (
+          <div className="md:hidden pb-5 pt-2 border-t border-[var(--border-hairline)]">
+            <nav aria-label="Mobile navigation" className="flex flex-col">
+              {NAV_LINKS.map((link) => (
                 <a
-                  key={link.name}
+                  key={link.id}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="px-3 py-2 rounded-lg text-sm text-stone-700 dark:text-stone-300 hover:text-stone-950 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-stone-900 flex items-center justify-between font-medium"
+                  className="py-2.5 text-sm font-medium text-[var(--text-secondary)] border-b border-[var(--border-hairline)]/60 hover:text-[var(--accent-ink)]"
                 >
-                  <span>{link.name}</span>
-                  <ChevronRight className="w-4 h-4 text-stone-400 dark:text-stone-500" />
+                  {link.name}
                 </a>
               ))}
-            </div>
-            
-            <div className="mt-4 pt-3 border-t border-stone-200 dark:border-stone-800/80 flex items-center justify-between px-1">
-              <div className="flex items-center gap-2">
-                <a
-                  href={PERSONAL_INFO.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-lg bg-stone-100 dark:bg-stone-900 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-800"
-                >
-                  <Github className="w-4 h-4" />
-                </a>
-                <a
-                  href={PERSONAL_INFO.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-lg bg-stone-100 dark:bg-stone-900 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-800"
-                >
-                  <Linkedin className="w-4 h-4" />
-                </a>
-                <a
-                  href={`mailto:${PERSONAL_INFO.email}`}
-                  className="p-2 rounded-lg bg-stone-100 dark:bg-stone-900 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-800"
-                >
-                  <Mail className="w-4 h-4" />
-                </a>
-              </div>
-
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenResume();
-                }}
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 text-white text-xs font-semibold shadow-sm"
-              >
-                <FileText className="w-3.5 h-3.5" />
-                <span>View Full CV</span>
-              </button>
-            </div>
+            </nav>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenResume();
+              }}
+              className="mt-4 w-full inline-flex items-center justify-center gap-2 h-10 rounded-md bg-[var(--accent-primary)] text-[var(--surface-canvas)] dark:text-[#121210] text-xs font-medium cursor-pointer"
+            >
+              <FileText className="h-3.5 w-3.5" />
+              <span>View / Print Curriculum Vitae</span>
+            </button>
           </div>
         )}
       </div>

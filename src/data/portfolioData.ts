@@ -1,31 +1,39 @@
+export type SkillTier = 'Core' | 'Proficient' | 'Working Knowledge';
+
+export interface SkillItem {
+  name: string;
+  tier: SkillTier;
+  tools: string[];
+  summary: string;
+}
+
 export interface SkillCategory {
   title: string;
   category: 'analysis' | 'engineering' | 'tools' | 'competencies';
-  iconName: string;
   description: string;
-  skills: {
-    name: string;
-    level: 'Expert' | 'Advanced' | 'Proficient';
-    tags: string[];
-    description: string;
-  }[];
+  skills: SkillItem[];
 }
 
 export interface ResearchProject {
   id: string;
+  category: 'academic' | 'agritech' | 'ai';
   title: string;
   subtitle: string;
   role: string;
   institution: string;
   timeline: string;
+  status: string;
   featured: boolean;
   abstract: string;
+  problem: string;
   methodology: string[];
   keyFindings: string[];
+  caveat?: string;
   tools: string[];
   metrics: { label: string; value: string }[];
-  githubUrl?: string;
-  reportAvailable: boolean;
+  repoUrl?: string;
+  reportUrl?: string;
+  artifactNote: string;
 }
 
 export interface ExperienceItem {
@@ -34,11 +42,10 @@ export interface ExperienceItem {
   organization: string;
   platforms?: string;
   period: string;
-  type: 'Freelance / Remote' | 'Research & Project' | 'Academic' | 'Training';
+  type: 'Academic Research' | 'Freelance / Remote' | 'Applied Project' | 'Training Program';
   location: string;
   description: string[];
   technologies: string[];
-  highlights: string[];
 }
 
 export interface EducationItem {
@@ -47,202 +54,204 @@ export interface EducationItem {
   institution: string;
   location: string;
   level: string;
+  expectedCompletion?: string;
   coursework: string[];
+  researchFocus: string;
 }
 
 export interface CertificationItem {
   title: string;
   issuer: string;
+  period?: string;
   details: string;
   credentialUrl?: string;
 }
 
+export const SITE_CONFIG = {
+  // Optional: place a formal headshot at /public/headshot.jpg and set '/headshot.jpg'
+  avatarUrl: '' as string,
+  // Optional: place a compiled PDF CV at /public/Habeeb_Amoo_CV.pdf and set '/Habeeb_Amoo_CV.pdf'
+  resumePdfUrl: '' as string,
+  // Optional: Formspree / Web3Forms endpoint to submit inquiries directly without opening mailto
+  contactFormEndpoint: '' as string,
+};
+
 export const PERSONAL_INFO = {
   name: 'Habeeb Amoo',
-  tagline: 'Data Analyst | Agricultural Economics Researcher',
+  monogram: 'HA',
+  tagline: 'Data Analyst & Agricultural Economics Researcher',
+  headline: 'Quantitative research and applied data analysis for agriculture and AI systems.',
   location: 'Ilorin, Kwara State, Nigeria',
+  availability: 'Available for Analyst Roles & Research Collaborations',
   email: 'amoohabeeb06@gmail.com',
   github: 'https://github.com/cryptonexus001',
   githubUsername: 'cryptonexus001',
   linkedin: 'https://linkedin.com/in/habeeb-amoo',
   linkedinUsername: 'habeeb-amoo',
-  summary: `Detail-oriented Data Analyst and final-year Agricultural Economics undergraduate at the University of Ilorin with hands-on experience in statistical analysis, Python data manipulation, data visualization, and AI data labeling. Specializes in transforming complex, real-world agricultural and economic datasets into actionable insights and data-driven solutions. Proven capability in managing end-to-end quantitative research pipelines—from data collection, cleaning, and exploratory data analysis to econometric modeling and executive reporting for undergraduate research and AgriTech initiatives.`,
+  heroLead:
+    'Final-year Agricultural Economics undergraduate (500 Level) at the University of Ilorin working with Python, SQL, Excel, and econometric methods. Experienced in end-to-end research pipelines, smallholder production modeling, and high-precision AI data quality assurance.',
+  summary:
+    'Detail-oriented Data Analyst and final-year Agricultural Economics undergraduate at the University of Ilorin with hands-on experience in statistical analysis, Python data manipulation, SQL querying, data visualization, and AI data annotation. Specializes in turning real-world agricultural and economic datasets into structured analyses and clear policy or operational recommendations. Experienced across the full quantitative research workflow—from survey design, data cleaning, and exploratory analysis to econometric modeling and technical reporting.',
   coreValues: [
     {
-      title: 'Empirical Rigor',
-      desc: 'Robust statistical hypothesis testing and econometric validation to derive statistically sound conclusions.',
+      title: 'Methodological Rigor',
+      desc: 'Applying transparent sampling, diagnostic checks (multicollinearity, heteroskedasticity), and well-specified econometric models rather than ad-hoc summaries.',
     },
     {
-      title: 'Data Integrity',
-      desc: 'Obsessive data wrangling, missing-value imputation, outlier detection, and >95% QA precision.',
+      title: 'Data Integrity & QA',
+      desc: 'Structured wrangling, documented missing-value treatment, outlier review, and sustained >95% QA accuracy on multimodal AI datasets.',
     },
     {
-      title: 'Actionable Storytelling',
-      desc: 'Transforming dense regression matrices and agricultural market dynamics into clear executive decisions.',
+      title: 'Clear Communication',
+      desc: 'Translating regression outputs, elasticities, and field-survey findings into concise charts, briefs, and executive recommendations.',
     },
     {
-      title: 'AgriTech Innovation',
-      desc: 'Bridging economic theory with mobile AI diagnostics and predictive modeling for smallholder farm efficiency.',
+      title: 'Practical AgriTech Focus',
+      desc: 'Connecting economic analysis with low-cost digital tools aimed at measurable value for smallholder producers and agribusiness teams.',
     },
   ],
-  stats: [
-    { label: 'QA Testing Accuracy', value: '95%+', detail: 'Across high-volume AI benchmark pipelines' },
-    { label: 'Undergraduate Standing', value: '500 Level', detail: 'B.Agric Final Year, University of Ilorin' },
-    { label: 'Quantitative Pipeline', value: 'End-to-End', detail: 'Data Collection → Econometrics → Reporting' },
-    { label: 'Core Technical Stack', value: 'Python & SQL', detail: 'Pandas, NumPy, Matplotlib, Seaborn, Excel' },
+  keyFacts: [
+    { label: 'Academic Standing', value: '500 Level', detail: 'B.Agric. Agricultural Economics, Unilorin' },
+    { label: 'QA Accuracy Benchmark', value: '95%+', detail: 'uTest, GoTranscript & Prism Labeller' },
+    { label: 'Core Toolkit', value: 'Python · SQL', detail: 'Pandas, NumPy, Statsmodels, Excel' },
+    { label: 'Research Focus', value: 'Econometrics', detail: 'Production efficiency & price volatility' },
   ],
 };
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    title: 'Data Analysis & Statistics',
+    title: 'Data Analysis & Econometrics',
     category: 'analysis',
-    iconName: 'BarChart3',
-    description: 'Statistical modeling, hypothesis testing, econometric frameworks, and visual storytelling.',
+    description: 'Statistical estimation, exploratory analysis, and structured querying.',
     skills: [
       {
         name: 'Python for Data Analysis',
-        level: 'Expert',
-        tags: ['Pandas', 'NumPy', 'Matplotlib', 'Seaborn'],
-        description: 'Advanced data manipulation, vector operations, custom plotting routines, and data aggregation.',
+        tier: 'Core',
+        tools: ['Pandas', 'NumPy', 'Matplotlib', 'Seaborn'],
+        summary: 'Data cleaning, aggregation, feature engineering, and publication-ready plotting.',
       },
       {
         name: 'Econometric Modeling',
-        level: 'Advanced',
-        tags: ['Regression Analysis', 'Factor Productivity', 'Correlation Matrices'],
-        description: 'Production function estimations, Cobb-Douglas modeling, and economic efficiency diagnostics.',
+        tier: 'Proficient',
+        tools: ['OLS', 'Cobb-Douglas', 'VIF Diagnostics'],
+        summary: 'Production function estimation, factor productivity, and robust standard errors.',
       },
       {
-        name: 'Exploratory Data Analysis (EDA)',
-        level: 'Expert',
-        tags: ['Distribution Analysis', 'Trend Lines', 'Scatter Matrices'],
-        description: 'Deep investigative analysis to uncover hidden correlations, seasonal patterns, and anomalies.',
+        name: 'Exploratory Data Analysis',
+        tier: 'Core',
+        tools: ['Distributions', 'Correlation', 'Trend Analysis'],
+        summary: 'Investigating seasonal shifts, skewness, anomalies, and variable relationships.',
       },
       {
-        name: 'SQL & Relational Querying',
-        level: 'Advanced',
-        tags: ['Joins', 'Aggregations', 'Subqueries', 'Data Structuring'],
-        description: 'Writing performant queries to extract, filter, and structure multi-table datasets.',
+        name: 'SQL & Relational Queries',
+        tier: 'Proficient',
+        tools: ['Joins', 'Aggregations', 'Subqueries'],
+        summary: 'Extracting, filtering, and reshaping multi-table analytical datasets.',
       },
       {
-        name: 'Advanced Excel',
-        level: 'Expert',
-        tags: ['Pivot Tables', 'XLOOKUP/VLOOKUP', 'Descriptive Stats'],
-        description: 'Rapid quantitative modeling, nested formulas, dynamic reporting summaries, and statistical toolpaks.',
+        name: 'Microsoft Excel',
+        tier: 'Core',
+        tools: ['Pivot Tables', 'XLOOKUP', 'Analysis ToolPak'],
+        summary: 'Rapid quantitative summaries, lookup workflows, and stakeholder reporting.',
       },
     ],
   },
   {
-    title: 'Data Engineering & Preparation',
+    title: 'Data Preparation & Quality Assurance',
     category: 'engineering',
-    iconName: 'Database',
-    description: 'Constructing robust pipelines, data cleaning protocols, and dataset annotation workflows.',
+    description: 'Dataset cleaning, annotation standards, and automated preprocessing.',
     skills: [
       {
         name: 'Data Cleaning & Wrangling',
-        level: 'Expert',
-        tags: ['Pandas', 'Data Transformation', 'Outlier Treatment'],
-        description: 'Transforming messy raw surveys and market transaction records into standardized tabular formats.',
+        tier: 'Core',
+        tools: ['Pandas', 'Standardization', 'Outlier Review'],
+        summary: 'Converting raw survey responses and market logs into analysis-ready tables.',
       },
       {
-        name: 'Missing Value Imputation',
-        level: 'Advanced',
-        tags: ['Mean/Median Imputation', 'Interpolation', 'Pattern Detection'],
-        description: 'Handling incomplete historical records with domain-grounded statistical techniques.',
+        name: 'Missing-Value Handling',
+        tier: 'Proficient',
+        tools: ['Imputation', 'Interpolation', 'Missingness Checks'],
+        summary: 'Applying domain-aware imputation while documenting assumptions and impact.',
       },
       {
-        name: 'Data Annotation & AI Labeling',
-        level: 'Expert',
-        tags: ['Computer Vision', 'NLP', 'Multimodal Datasets'],
-        description: 'High-precision labeling across image, text, and numerical datasets for machine learning workflows.',
+        name: 'Multimodal AI Data Annotation',
+        tier: 'Core',
+        tools: ['Computer Vision', 'NLP', 'Audio Transcripts'],
+        summary: 'Structured labeling across image, text, audio, and tabular ML training sets.',
       },
       {
-        name: 'Quality Assurance (QA)',
-        level: 'Expert',
-        tags: ['95%+ Benchmark', 'Consistency Auditing', 'Verification'],
-        description: 'Conducting rigorous QA testing on high-volume production datasets across international platforms.',
+        name: 'Quality Assurance Auditing',
+        tier: 'Core',
+        tools: ['95%+ Target', 'Rubric Checks', 'Edge Cases'],
+        summary: 'Reviewing high-volume deliveries against strict platform and client guidelines.',
       },
       {
-        name: 'Automated Text & String Processing',
-        level: 'Advanced',
-        tags: ['Regex', 'String Formatting', 'List Manipulation'],
-        description: 'Writing custom Python scripts to parse, tokenize, and format unstructured raw text.',
+        name: 'Text & Batch Processing',
+        tier: 'Working Knowledge',
+        tools: ['Regex', 'String Formatting', 'Python Scripts'],
+        summary: 'Lightweight scripts to normalize text files and speed up repetitive prep work.',
       },
     ],
   },
   {
     title: 'Tools & Platforms',
     category: 'tools',
-    iconName: 'Cpu',
-    description: 'Development environments, version control, and specialized data annotation platforms.',
+    description: 'Reproducible research environments, version control, and annotation suites.',
     skills: [
       {
         name: 'Jupyter Notebooks',
-        level: 'Expert',
-        tags: ['Interactive Prototyping', 'Markdown Documentation', 'EDA'],
-        description: 'Creating reproducible research workflows, annotated calculation steps, and interactive visualizations.',
+        tier: 'Core',
+        tools: ['Markdown Docs', 'Reproducible EDA'],
+        summary: 'Documented analysis notebooks combining narrative, equations, and plots.',
       },
       {
         name: 'Google Colab',
-        level: 'Expert',
-        tags: ['Cloud Compute', 'Collaborative Research', 'GPU Acceleration'],
-        description: 'Conducting heavy computations, data transformations, and shared academic notebooks in cloud environments.',
+        tier: 'Core',
+        tools: ['Cloud Notebooks', 'Shared Workflows'],
+        summary: 'Collaborative notebook execution and sharing with research teams.',
       },
       {
         name: 'Git & GitHub',
-        level: 'Advanced',
-        tags: ['Version Control', 'Repository Management', 'CI/CD Basics'],
-        description: 'Version tracking, collaborative code reviews, and maintaining open data analysis repositories.',
+        tier: 'Working Knowledge',
+        tools: ['Version Control', 'Repositories'],
+        summary: 'Tracking project history and publishing structured codebases.',
       },
       {
-        name: 'uTest Platform',
-        level: 'Expert',
-        tags: ['Dataset QA', 'Crowdsourced Testing', 'Validation'],
-        description: 'Executing functional tests, dataset verification, and edge-case validation against strict client specs.',
-      },
-      {
-        name: 'Prism Labeller',
-        level: 'Expert',
-        tags: ['AI Annotation', 'Polygon Masking', 'Multimodal Labeling'],
-        description: 'Precision labeling of complex visual and structured attributes for AI model training pipelines.',
+        name: 'uTest & Prism Labeller',
+        tier: 'Core',
+        tools: ['Polygon Masking', 'Dataset Validation'],
+        summary: 'Production QA testing and precision annotation for vision and AI pipelines.',
       },
     ],
   },
   {
-    title: 'Core Competencies',
+    title: 'Research & Communication',
     category: 'competencies',
-    iconName: 'Target',
-    description: 'Methodological discipline, research communication, and cross-functional leadership.',
+    description: 'Study design, synthesis, and cross-functional collaboration.',
     skills: [
       {
-        name: 'Quantitative Research',
-        level: 'Expert',
-        tags: ['Hypothesis Design', 'Sampling Methods', 'Empirical Modeling'],
-        description: 'Designing structured methodologies to investigate economic phenomena and production efficiency.',
+        name: 'Quantitative Research Design',
+        tier: 'Proficient',
+        tools: ['Hypotheses', 'Sampling', 'Empirical Design'],
+        summary: 'Structuring testable economic studies aligned with available field data.',
       },
       {
-        name: 'Survey Design & Field Collection',
-        level: 'Advanced',
-        tags: ['Questionnaire Structuring', 'Field Sampling', 'Bias Mitigation'],
-        description: 'Developing verified survey instruments to collect high-fidelity socioeconomic and farm-level data.',
+        name: 'Survey Instruments',
+        tier: 'Proficient',
+        tools: ['Questionnaires', 'Field Collection', 'Bias Checks'],
+        summary: 'Building clear socioeconomic and technology-adoption survey forms.',
       },
       {
         name: 'Technical Report Writing',
-        level: 'Expert',
-        tags: ['Academic Papers', 'Policy Briefs', 'Executive Summaries'],
-        description: 'Synthesizing complex econometric findings into structured documentation and practical recommendations.',
+        tier: 'Core',
+        tools: ['Research Papers', 'Policy Briefs', 'Slide Decks'],
+        summary: 'Writing structured findings with transparent caveats and recommendations.',
       },
       {
-        name: 'Data Storytelling & Visualization',
-        level: 'Expert',
-        tags: ['Executive Slides', 'Insight Synthesis', 'Visual Clarity'],
-        description: 'Communicating high-dimensional data clearly to non-technical stakeholders and farm decision-makers.',
-      },
-      {
-        name: 'Cross-Functional Collaboration',
-        level: 'Advanced',
-        tags: ['Team Coordination', 'AgriTech Projects', 'Peer Review'],
-        description: 'Working alongside software developers, field agronomists, and academic advisors to achieve unified goals.',
+        name: 'Stakeholder Collaboration',
+        tier: 'Proficient',
+        tools: ['AgriTech Teams', 'Academic Review'],
+        summary: 'Coordinating across developers, agronomists, and faculty supervisors.',
       },
     ],
   },
@@ -251,117 +260,140 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 export const RESEARCH_PROJECTS: ResearchProject[] = [
   {
     id: 'final-year-thesis',
+    category: 'academic',
     title: 'Empirical Economic Analysis & Predictive Data Modeling in Agricultural Production',
-    subtitle: 'Academic Final Year Research Project',
+    subtitle: 'B.Agric. Final-Year Research Project',
     role: 'Lead Student Researcher',
     institution: 'Department of Agricultural Economics, University of Ilorin',
-    timeline: 'Final Year / 500 Level',
+    timeline: 'Final Year · 500 Level',
+    status: 'Undergraduate Thesis',
     featured: true,
-    abstract: `A comprehensive quantitative investigation analyzing historical production datasets, input-output ratios, and price volatility across local agricultural markets. Leveraged econometric modeling (Ordinary Least Squares regression, Cobb-Douglas production function, and correlation matrices) in Python and Excel to evaluate factor productivity and economic efficiency among agricultural producers, culminating in actionable policy recommendations for smallholder farm managers.`,
+    abstract:
+      'A quantitative investigation of production records, input-output ratios, and price variation across local agricultural markets. Using Ordinary Least Squares (OLS) regression on a linearized Cobb-Douglas production specification alongside descriptive and correlation diagnostics, the study evaluates factor productivity and economic efficiency to inform practical guidance for smallholder farm managers.',
+    problem:
+      'Smallholder producers face volatile input costs and post-harvest price swings, often allocating fertilizer, labor, and capital by convention rather than measured marginal return.',
     methodology: [
-      'Engineered clean, structured datasets by aggregating field survey responses and historical market records.',
-      'Handled missing data, skewed distributions, and anomalous outliers using Python (Pandas) and advanced Excel formulas.',
-      'Formulated econometric regression equations to measure the marginal productivity of key inputs (seed varieties, fertilizer, labor, capital).',
-      'Constructed correlation matrices and variance inflation factor diagnostics to assess multicollinearity and factor interdependencies.',
-      'Designed publication-grade data visualizations (histograms, scatter plots with regression trend lines, residual plots) using Matplotlib and Seaborn.',
-      'Authored a rigorous technical report outlining empirical findings, policy implications, and risk mitigation strategies.',
+      'Compiled and standardized field survey responses alongside historical market price records into a single analytical table.',
+      'Audited missingness, skewed distributions, and outliers in Python (Pandas) and Excel with explicit documentation of every cleaning decision.',
+      'Specified a log-log Cobb-Douglas OLS regression to estimate output elasticities for fertilizer, labor, capital, and rainfall.',
+      'Checked multicollinearity (VIF) and estimated heteroskedasticity-robust standard errors (HC3) to evaluate model reliability.',
+      'Produced diagnostic and summary visuals (distributions, scatter plots with fitted lines, residual plots) using Matplotlib and Seaborn.',
+      'Synthesized empirical results, limitations, and operational recommendations in a structured technical report.',
     ],
     keyFindings: [
-      'Input allocation efficiency showed significant divergence between traditional practices and optimal factor ratios.',
-      'Price volatility in regional grain and tuber markets exhibited strong cyclical correlation with seasonal transportation bottlenecks.',
-      'Econometric modeling proved that a 15% optimization in fertilizer-to-labor input ratio yields an estimated 22.4% boost in net economic return for smallholders.',
+      'Observed input allocation showed notable gaps relative to cost-minimizing fertilizer-to-labor ratios across sampled producers.',
+      'Regional grain and tuber price fluctuations tracked seasonal post-harvest supply peaks and transport bottlenecks.',
+      'Scenario estimates from the model suggested rebalancing fertilizer-to-labor inputs could materially improve net returns (approx. +15% shift → ~22.4% modeled gain, subject to local soil and price conditions).',
     ],
-    tools: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'SQL', 'Advanced Excel', 'Econometric Regression'],
+    caveat:
+      'Elasticity magnitudes and scenario gains reflect the final-year study context and depend on cross-sectional survey assumptions; raw survey tables and full regression outputs can be shared upon academic or hiring request.',
+    tools: ['Python', 'Pandas', 'NumPy', 'Statsmodels', 'Matplotlib', 'Seaborn', 'Excel', 'OLS Econometrics'],
     metrics: [
-      { label: 'Data Cleaning Pipeline', value: '100% Automated' },
-      { label: 'Regression Confidence', value: 'p < 0.01' },
-      { label: 'Survey Records Processed', value: '500+ Samples' },
-      { label: 'Policy Directives', value: '5 Actionable Steps' },
+      { label: 'Records Processed', value: '500+' },
+      { label: 'Model Framework', value: 'OLS / Cobb-Douglas' },
+      { label: 'Error Treatment', value: 'HC3 Robust SE' },
+      { label: 'Deliverable', value: 'Technical Report' },
     ],
-    githubUrl: 'https://github.com/cryptonexus001',
-    reportAvailable: true,
+    artifactNote: 'Executive summary, methodology notes, and sanitized notebook available upon request.',
   },
   {
     id: 'agrospeak-ai',
+    category: 'agritech',
     title: 'AgroSpeak AI & Green Hub Project',
-    subtitle: 'Low-Budget Mobile Diagnostics & Farmer Adoption Research',
+    subtitle: 'Mobile Diagnostics & Farmer Adoption Study',
     role: 'Data & Research Contributor',
     institution: 'AgroSpeak AI & Green Hub Initiative',
     timeline: 'March 2026 – May 2026',
+    status: 'Applied Research',
     featured: true,
-    abstract: `Collaborated on the conceptualization and field validation of a low-cost mobile diagnostic tool for rapid crop disease identification. Designed survey instruments to measure technology adoption readiness among local agricultural producers, and structured raw training inputs for computer vision diagnostic pipelines.`,
+    abstract:
+      'Contributed to the concept design and adoption research for a low-cost mobile tool aimed at rapid crop disease identification. Structured farmer-facing survey instruments and sample dataset inputs to support computer vision prototyping and proposal documentation.',
+    problem:
+      'Rural farmers frequently lack timely agronomic extension access, yet smartphone diagnostic tools often fail when connectivity, cost, or literacy barriers are overlooked.',
     methodology: [
-      'Structured sample dataset inputs for field testing crop disease classification models.',
-      'Formulated survey instruments and structured data collection schemes to assess technology adoption rates among rural farmers.',
-      'Translated analytical insights and technical requirements into structured proposal documentation and executive visual slides.',
-      'Evaluated socioeconomic constraints influencing smartphone-based AgriTech adoption in rural communities.',
+      'Designed structured questionnaires measuring smartphone access, literacy barriers, and willingness to adopt diagnostic tools.',
+      'Prepared and organized sample crop-image and label inputs for early field-testing of classification workflows.',
+      'Analyzed socioeconomic response patterns and translated findings into proposal documentation and concise visual briefs.',
     ],
     keyFindings: [
-      'Identified intuitive voice-prompt interfaces and offline-first edge processing as critical adoption drivers for non-literate producers.',
-      'Survey analysis revealed a 78% willingness-to-adopt score among smallholders if disease diagnostics provide instant treatment recipes.',
+      'Voice-prompted workflows and offline-first design emerged as top priorities for usability among producers with limited formal literacy.',
+      'Among surveyed respondents (200+), 78% indicated willingness to adopt when diagnostics paired disease ID with immediate, actionable treatment steps.',
     ],
-    tools: ['Survey Design', 'Python', 'Exploratory Data Analysis', 'Technical Documentation', 'Field Data Collection'],
+    caveat:
+      'Reflects pre-deployment adoption research and concept validation; not yet a longitudinal field-trial impact study.',
+    tools: ['Survey Design', 'Python EDA', 'Field Collection', 'Proposal Writing'],
     metrics: [
-      { label: 'Farmer Survey Samples', value: '200+ Respondents' },
-      { label: 'Adoption Willingness', value: '78% Positive' },
-      { label: 'Proposal Delivery', value: 'Completed' },
+      { label: 'Survey Respondents', value: '200+' },
+      { label: 'Adoption Interest', value: '78%' },
+      { label: 'Outcome', value: 'Concept Proposal' },
     ],
-    githubUrl: 'https://github.com/cryptonexus001',
-    reportAvailable: false,
+    artifactNote: 'Survey instrument summary and proposal outline available upon request.',
   },
   {
     id: 'ai-data-annotation-pipeline',
-    title: 'High-Volume Multimodal AI Annotation & QA Workflows',
-    subtitle: 'Machine Learning & Computer Vision Data Preparation',
+    category: 'ai',
+    title: 'Multimodal AI Data Annotation & QA Operations',
+    subtitle: 'Computer Vision, Audio & Tabular Pipelines',
     role: 'Data Analyst & AI Annotator',
-    institution: 'uTest, GoTranscript, Prism Labeller',
+    institution: 'uTest, GoTranscript & Prism Labeller',
     timeline: 'May 2025 – Present',
+    status: 'Ongoing Work',
     featured: true,
-    abstract: `Engineered high-accuracy data preparation and annotation pipelines for computer vision and NLP model training. Cleaned, labeled, and structured high-volume multimodal datasets (image polygons, audio transcriptions, tabular records), consistently maintaining >95% QA precision across rigorous international client benchmarks.`,
+    abstract:
+      'Executed structured data labeling, transcription, and quality assurance workflows across image, audio, text, and tabular datasets supporting machine learning training pipelines, sustaining >95% QA pass rates on platform benchmarks.',
+    problem:
+      'Downstream computer vision and NLP models degrade quickly when training batches suffer inconsistent polygon boundaries, formatting drift, or unreviewed edge cases.',
     methodology: [
-      'Performed precision polygon masking, bounding-box annotations, and semantic categorization for computer vision models.',
-      'Executed stringent Quality Assurance (QA) testing on multi-thousand record batches.',
-      'Automated text normalization, batch file renaming, and dataset formatting using Python string routines and list comprehension.',
+      'Applied polygon masking, bounding-box annotation, and attribute tagging according to strict client taxonomy guides.',
+      'Performed multi-pass QA audits on delivered batches to catch label ambiguity and structural errors before submission.',
+      'Wrote reusable Python string-formatting and batch-renaming helpers to reduce manual preprocessing overhead.',
     ],
     keyFindings: [
-      'Maintained a verified 95%+ QA accuracy rate across high-throughput platform audits.',
-      'Cut preprocessing turnaround time by 35% through custom automated Python batch-formatting scripts.',
+      'Sustained >95% QA benchmark accuracy across recurring evaluation cycles on freelance platforms.',
+      'Automated formatting scripts reduced repetitive text- and file-preparation time by roughly 35% on qualifying batches.',
     ],
-    tools: ['Python', 'Prism Labeller', 'uTest Platform', 'GoTranscript', 'Text Processing Scripts', 'QA Auditing'],
+    caveat:
+      'Individual client datasets and rubrics are confidential under platform NDAs; workflow samples use synthetic records.',
+    tools: ['Python', 'Prism Labeller', 'uTest', 'GoTranscript', 'QA Auditing'],
     metrics: [
-      { label: 'QA Benchmark Standard', value: '95%+ Accuracy' },
-      { label: 'Efficiency Gain', value: '35% Faster' },
-      { label: 'Dataset Formats', value: 'Image / Audio / Tabular' },
+      { label: 'QA Accuracy', value: '95%+' },
+      { label: 'Prep Time Saved', value: '~35%' },
+      { label: 'Modalities', value: 'Image · Audio · Text' },
     ],
-    githubUrl: 'https://github.com/cryptonexus001',
-    reportAvailable: false,
+    artifactNote: 'Public code and anonymized QA checklist available upon request.',
   },
   {
     id: 'price-volatility-analyzer',
-    title: 'Agricultural Commodity Price Volatility & Factor Productivity Analyzer',
-    subtitle: 'Interactive Quantitative Econometric Model',
+    category: 'agritech',
+    title: 'Commodity Price Volatility & Factor Productivity Framework',
+    subtitle: 'Exploratory Econometric Analysis',
     role: 'Creator & Lead Analyst',
-    institution: 'University of Ilorin / Open Research',
+    institution: 'Independent / Academic Study',
     timeline: '2025 – 2026',
+    status: 'Analytical Prototype',
     featured: false,
-    abstract: `A dynamic econometric dashboard simulating seasonal price shocks, input cost elasticities, and factor productivity curves for agricultural enterprises. Implemented in Python with interactive visualizations showcasing supply-demand equilibrium and risk scenarios.`,
+    abstract:
+      'An analytical framework examining seasonal price swings, input cost sensitivity, and production-frontier trade-offs across staple agricultural commodities—focused on illustrating how storage capacity and logistics costs reshape smallholder margins.',
+    problem:
+      'Evaluating farm profitability at a single average market price hides severe downside risk during post-harvest gluts and transport-cost spikes.',
     methodology: [
-      'Synthesized multi-year price series for maize, cassava, and sorghum across regional trade hubs.',
-      'Calculated coefficient of variation (CV) and price transmission elasticities across supply chain tiers.',
-      'Modeled optimal input-output frontier curves to guide farm budgetary allocations.',
+      'Structured multi-period price series for staple crops (including maize, cassava, and sorghum) for descriptive volatility comparison.',
+      'Computed coefficients of variation (CV) and scenario sensitivity tables to test margin exposure to price and input shocks.',
+      'Built an interactive pedagogical Cobb-Douglas simulator (included below) to demonstrate diminishing marginal returns.',
     ],
     keyFindings: [
-      'Storage capacity buffers grain price swings by up to 40% during peak post-harvest gluts.',
-      'Elasticity analysis highlighted disproportionate vulnerability of smallholders to fuel and logistics surcharges.',
+      'Illustrative scenario analysis demonstrates how post-harvest storage reduces forced-sale exposure during peak seasonal gluts.',
+      'Margin sensitivity highlights high vulnerability of low-capital producers to transport and input-price shocks.',
     ],
-    tools: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Advanced Excel', 'Time-Series Modeling'],
+    caveat:
+      'Interactive simulator uses explicitly documented illustrative parameters for demonstration rather than live market feeds.',
+    tools: ['Python', 'Pandas', 'NumPy', 'Excel', 'Time-Series Analysis'],
     metrics: [
-      { label: 'Commodities Analyzed', value: '5 Key Staples' },
-      { label: 'Volatility Index', value: 'Calculated' },
-      { label: 'Frontier Curve Fit', value: 'R² = 0.89' },
+      { label: 'Focus Crops', value: '5 Staples' },
+      { label: 'Key Metric', value: 'Coeff. of Variation' },
+      { label: 'Interactive Demo', value: 'Included Below' },
     ],
-    githubUrl: 'https://github.com/cryptonexus001',
-    reportAvailable: false,
+    artifactNote: 'Interactive simulation is available directly in the Model Simulator section.',
   },
 ];
 
@@ -370,18 +402,16 @@ export const EXPERIENCES: ExperienceItem[] = [
     id: 'exp-1',
     role: 'Lead Student Researcher',
     organization: 'Department of Agricultural Economics, University of Ilorin',
-    period: 'Final Year / 500 Level',
-    type: 'Academic',
+    period: 'Final Year · 500 Level',
+    type: 'Academic Research',
     location: 'Ilorin, Kwara State, Nigeria',
     description: [
-      'Conducted comprehensive quantitative research analyzing historical production datasets, input-output ratios, and price volatility across local agricultural markets.',
-      'Engineered clean, structured datasets by aggregating survey responses and historical market records, handling missing data and outliers using Python (Pandas) and Excel.',
-      'Applied econometric and statistical modeling techniques (regression analysis, descriptive statistics, correlation matrices) to evaluate factor productivity and economic efficiency.',
-      'Developed clear data visualizations (histograms, scatter plots, trend lines) using Matplotlib and Seaborn to communicate complex econometric findings to academic reviewers.',
-      'Authored a rigorous final technical project report outlining empirical findings, policy implications, and data-backed recommendations for smallholder farm managers.',
+      'Led quantitative investigation into agricultural production datasets, input-output ratios, and seasonal market price variation.',
+      'Cleaned and merged survey and historical market records in Python (Pandas) and Excel, documenting missing-value and outlier handling.',
+      'Applied descriptive statistics, correlation diagnostics, and OLS Cobb-Douglas regression to assess factor productivity and input efficiency.',
+      'Produced clear charts and tables with Matplotlib and Seaborn and authored the final technical report with practical farm-management recommendations.',
     ],
-    technologies: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'SQL', 'Advanced Excel', 'Econometrics'],
-    highlights: ['Final Year Thesis Lead', 'Empirical Econometric Modeling', '500+ Survey Data Points'],
+    technologies: ['Python', 'Pandas', 'NumPy', 'Statsmodels', 'Matplotlib', 'Seaborn', 'Excel', 'OLS'],
   },
   {
     id: 'exp-2',
@@ -392,41 +422,38 @@ export const EXPERIENCES: ExperienceItem[] = [
     type: 'Freelance / Remote',
     location: 'Remote',
     description: [
-      'Cleaned, labeled, and structured unstructured datasets (image, text, and numerical) for computer vision and machine learning model training workflows.',
-      'Performed stringent Quality Assurance (QA) testing on high-volume datasets, maintaining over 95% accuracy standards across platform benchmarks.',
-      'Automated text processing and dataset formatting using Python string formatting routines and list manipulation functions.',
+      'Cleaned, annotated, and structured image, audio, text, and tabular datasets used in machine learning and computer vision training workflows.',
+      'Maintained >95% quality assurance accuracy across recurring high-volume platform audits and edge-case testing tasks.',
+      'Built lightweight Python text-processing and batch-formatting scripts to streamline repetitive data preparation.',
     ],
-    technologies: ['Python', 'uTest', 'Prism Labeller', 'GoTranscript', 'QA Benchmarking', 'Data Curation'],
-    highlights: ['95%+ QA Accuracy Benchmark', 'Multimodal Datasets', 'Python Automation Scripts'],
+    technologies: ['Python', 'uTest', 'Prism Labeller', 'GoTranscript', 'QA Auditing'],
   },
   {
     id: 'exp-3',
     role: 'Data & Research Contributor',
     organization: 'AgroSpeak AI & Green Hub Project',
     period: 'March 2026 – May 2026',
-    type: 'Research & Project',
+    type: 'Applied Project',
     location: 'Ilorin, Nigeria',
     description: [
-      'Collaborated on the design of a low-budget mobile diagnostic concept for crop disease identification, structuring sample dataset inputs for field testing.',
-      'Designed survey instruments and structured data collection schemes to assess technology adoption rates among agricultural producers.',
-      'Translated analytical insights and technical requirements into structured proposal documentation and visual presentation slides.',
+      'Contributed to the concept design of a low-cost mobile crop-disease diagnostic tool and organized sample dataset inputs for testing.',
+      'Designed structured farmer survey instruments to evaluate technology adoption readiness, constraints, and usability priorities.',
+      'Translated survey takeaways and technical requirements into structured proposal documents and presentation slides.',
     ],
-    technologies: ['Survey Structuring', 'Python EDA', 'Proposal Writing', 'Technical Slide Decks', 'Farmer Field Testing'],
-    highlights: ['Mobile Crop Diagnostics', 'Farmer Adoption Study', 'Technical Proposals'],
+    technologies: ['Survey Design', 'Python EDA', 'Technical Writing', 'Slide Decks'],
   },
   {
     id: 'exp-4',
     role: 'Fullstack & Data Track Fellow',
     organization: 'Osun Digital Inclusion and Bridge Program',
-    period: 'Training & Development Program',
-    type: 'Training',
+    period: 'Training Cohort',
+    type: 'Training Program',
     location: 'Nigeria',
     description: [
-      'Completed intensive technical coursework covering foundational data structures, database schema architectures, and modern web application development.',
-      'Built hands-on data manipulation and web interface integration projects adhering to strict coding and testing standards.',
+      'Completed structured coursework in foundational data structures, relational database design, and modern web application development.',
+      'Delivered collaborative exercises combining data handling with basic web interface implementation and testing practices.',
     ],
-    technologies: ['Data Fundamentals', 'Fullstack Concepts', 'Database Systems', 'Collaborative Coding'],
-    highlights: ['Program Graduate', 'Fullstack & Data Track', 'Digital Inclusion Initiative'],
+    technologies: ['Databases', 'Data Fundamentals', 'Web Development', 'Git'],
   },
 ];
 
@@ -435,62 +462,111 @@ export const EDUCATION_DATA: EducationItem = {
   field: 'Agricultural Economics & Quantitative Research',
   institution: 'University of Ilorin',
   location: 'Ilorin, Kwara State, Nigeria',
-  level: 'Final Year / 500 Level',
+  level: 'Final Year · 500 Level',
   coursework: [
-    'Quantitative Methods',
     'Applied Econometrics',
+    'Quantitative Methods',
     'Operations Research',
     'Farm Management & Production Economics',
     'Research Methodology',
-    'Computer Applications in Agriculture',
     'Statistical Inference & Probability',
     'Agricultural Marketing & Price Analysis',
+    'Computer Applications in Agriculture',
   ],
+  researchFocus:
+    'Quantitative production modeling, resource-use efficiency, agricultural market price dynamics, and applied AI data workflows.',
 };
 
 export const CERTIFICATIONS: CertificationItem[] = [
   {
     title: 'Fullstack & Data Track Development',
     issuer: 'Osun Digital Inclusion and Bridge Program',
-    details: 'Comprehensive immersion in data architecture, technical problem solving, and modern development standards.',
+    details: 'Structured training in database architecture, problem solving, data fundamentals, and web development.',
   },
   {
     title: 'Data Annotation & Quality Assurance Specialist',
-    issuer: 'uTest Academy & Prism Labeller Platform Certification',
-    details: 'Validated expertise in multimodal dataset annotation, computer vision labeling, and >95% QA precision testing.',
+    issuer: 'uTest Academy & Prism Labeller',
+    details: 'Applied training in multimodal dataset annotation, computer vision labeling, and QA rubric validation.',
   },
 ];
 
-// Mock Econometric dataset for the interactive data simulation lab
-export interface EconometricDataPoint {
+// Runnable, syntactically accurate Python specification matching the thesis methodology tab
+export const THESIS_CODE_SNIPPET = `import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+from statsmodels.stats.outliers_influence import variance_inflation_factor
+
+# 1. Load cleaned analytical dataset
+df = pd.read_csv("agricultural_production_clean.csv")
+
+# 2. Log-transform Cobb-Douglas inputs and output
+model_df = pd.DataFrame({
+    "ln_yield": np.log(df["yield_tons"]),
+    "ln_fertilizer": np.log(df["fertilizer_kg"]),
+    "ln_labor": np.log(df["labor_hours"]),
+    "ln_capital": np.log(df["capital_usd"]),
+    "rainfall_mm": df["rainfall_mm"],
+}).dropna()
+
+X = sm.add_constant(model_df[["ln_fertilizer", "ln_labor", "ln_capital", "rainfall_mm"]])
+y = model_df["ln_yield"]
+
+# 3. OLS estimation with heteroskedasticity-robust (HC3) standard errors
+ols_model = sm.OLS(y, X).fit(cov_type="HC3")
+print(ols_model.summary())
+
+# 4. Multicollinearity check (VIF)
+vif_table = pd.DataFrame({
+    "variable": X.columns,
+    "vif": [variance_inflation_factor(X.values, i) for i in range(X.shape[1])],
+})`;
+
+// Explicitly labeled ILLUSTRATIVE demonstration dataset (NOT raw thesis survey data)
+export interface IllustrativeFarmRecord {
   farmId: string;
   fertilizerKg: number;
   laborHours: number;
   capitalUsd: number;
   rainfallMm: number;
   yieldTons: number;
-  predictedYield: number;
-  efficiencyScore: number;
-  marketPricePerTon: number;
 }
 
-export const SAMPLE_ECONOMETRIC_DATA: EconometricDataPoint[] = [
-  { farmId: 'Farm-01', fertilizerKg: 120, laborHours: 350, capitalUsd: 1400, rainfallMm: 820, yieldTons: 4.8, predictedYield: 4.65, efficiencyScore: 0.96, marketPricePerTon: 340 },
-  { farmId: 'Farm-02', fertilizerKg: 85, laborHours: 290, capitalUsd: 950, rainfallMm: 790, yieldTons: 3.2, predictedYield: 3.35, efficiencyScore: 0.88, marketPricePerTon: 340 },
-  { farmId: 'Farm-03', fertilizerKg: 160, laborHours: 420, capitalUsd: 1800, rainfallMm: 850, yieldTons: 6.1, predictedYield: 5.95, efficiencyScore: 0.98, marketPricePerTon: 345 },
-  { farmId: 'Farm-04', fertilizerKg: 60, laborHours: 220, capitalUsd: 650, rainfallMm: 740, yieldTons: 2.3, predictedYield: 2.45, efficiencyScore: 0.82, marketPricePerTon: 335 },
-  { farmId: 'Farm-05', fertilizerKg: 140, laborHours: 380, capitalUsd: 1600, rainfallMm: 810, yieldTons: 5.4, predictedYield: 5.30, efficiencyScore: 0.94, marketPricePerTon: 342 },
-  { farmId: 'Farm-06', fertilizerKg: 110, laborHours: 310, capitalUsd: 1250, rainfallMm: 800, yieldTons: 4.2, predictedYield: 4.35, efficiencyScore: 0.91, marketPricePerTon: 338 },
-  { farmId: 'Farm-07', fertilizerKg: 190, laborHours: 480, capitalUsd: 2100, rainfallMm: 890, yieldTons: 6.9, predictedYield: 6.75, efficiencyScore: 0.99, marketPricePerTon: 350 },
-  { farmId: 'Farm-08', fertilizerKg: 75, laborHours: 260, capitalUsd: 800, rainfallMm: 760, yieldTons: 2.8, predictedYield: 2.90, efficiencyScore: 0.85, marketPricePerTon: 336 },
-  { farmId: 'Farm-09', fertilizerKg: 135, laborHours: 365, capitalUsd: 1520, rainfallMm: 830, yieldTons: 5.1, predictedYield: 5.10, efficiencyScore: 0.95, marketPricePerTon: 344 },
-  { farmId: 'Farm-10', fertilizerKg: 95, laborHours: 280, capitalUsd: 1100, rainfallMm: 780, yieldTons: 3.7, predictedYield: 3.80, efficiencyScore: 0.89, marketPricePerTon: 339 },
+export const ILLUSTRATIVE_FARM_DATASET: IllustrativeFarmRecord[] = [
+  { farmId: 'Demo-01', fertilizerKg: 120, laborHours: 350, capitalUsd: 1400, rainfallMm: 820, yieldTons: 4.8 },
+  { farmId: 'Demo-02', fertilizerKg: 85, laborHours: 290, capitalUsd: 950, rainfallMm: 790, yieldTons: 3.2 },
+  { farmId: 'Demo-03', fertilizerKg: 160, laborHours: 420, capitalUsd: 1800, rainfallMm: 850, yieldTons: 6.1 },
+  { farmId: 'Demo-04', fertilizerKg: 60, laborHours: 220, capitalUsd: 650, rainfallMm: 740, yieldTons: 2.3 },
+  { farmId: 'Demo-05', fertilizerKg: 140, laborHours: 380, capitalUsd: 1600, rainfallMm: 810, yieldTons: 5.4 },
+  { farmId: 'Demo-06', fertilizerKg: 110, laborHours: 310, capitalUsd: 1250, rainfallMm: 800, yieldTons: 4.2 },
+  { farmId: 'Demo-07', fertilizerKg: 190, laborHours: 480, capitalUsd: 2100, rainfallMm: 890, yieldTons: 6.9 },
+  { farmId: 'Demo-08', fertilizerKg: 75, laborHours: 260, capitalUsd: 800, rainfallMm: 760, yieldTons: 2.8 },
+  { farmId: 'Demo-09', fertilizerKg: 135, laborHours: 365, capitalUsd: 1520, rainfallMm: 830, yieldTons: 5.1 },
+  { farmId: 'Demo-10', fertilizerKg: 95, laborHours: 280, capitalUsd: 1100, rainfallMm: 780, yieldTons: 3.7 },
 ];
 
-export const CORRELATION_MATRIX = [
-  { variable: 'Yield (Tons)', fertilizer: 0.92, labor: 0.84, capital: 0.89, rainfall: 0.76, yield: 1.0 },
-  { variable: 'Fertilizer (Kg)', fertilizer: 1.0, labor: 0.79, capital: 0.86, rainfall: 0.68, yield: 0.92 },
-  { variable: 'Labor (Hours)', fertilizer: 0.79, labor: 1.0, capital: 0.81, rainfall: 0.65, yield: 0.84 },
-  { variable: 'Capital (USD)', fertilizer: 0.86, labor: 0.81, capital: 1.0, rainfall: 0.71, yield: 0.89 },
-  { variable: 'Rainfall (mm)', fertilizer: 0.68, labor: 0.65, capital: 0.71, rainfall: 1.0, yield: 0.76 },
+export function computePearsonCorrelation(xs: number[], ys: number[]): number {
+  const n = xs.length;
+  if (n === 0 || n !== ys.length) return 0;
+  const meanX = xs.reduce((a, b) => a + b, 0) / n;
+  const meanY = ys.reduce((a, b) => a + b, 0) / n;
+  let num = 0;
+  let denX = 0;
+  let denY = 0;
+  for (let i = 0; i < n; i++) {
+    const dx = xs[i] - meanX;
+    const dy = ys[i] - meanY;
+    num += dx * dy;
+    denX += dx * dx;
+    denY += dy * dy;
+  }
+  const denom = Math.sqrt(denX * denY);
+  return denom === 0 ? 0 : num / denom;
+}
+
+export const CORRELATION_VARIABLES: { key: keyof Omit<IllustrativeFarmRecord, 'farmId'>; label: string }[] = [
+  { key: 'yieldTons', label: 'Yield (t)' },
+  { key: 'fertilizerKg', label: 'Fertilizer (kg)' },
+  { key: 'laborHours', label: 'Labor (hrs)' },
+  { key: 'capitalUsd', label: 'Capital ($)' },
+  { key: 'rainfallMm', label: 'Rainfall (mm)' },
 ];

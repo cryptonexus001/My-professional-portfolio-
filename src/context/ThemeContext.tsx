@@ -18,12 +18,12 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (saved === 'light' || saved === 'dark') {
         return saved;
       }
-      // Check system preference
-      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-        return 'light';
+      // Respect system preference when explicitly set to dark
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        return 'dark';
       }
     }
-    return 'dark'; // default to dark theme as base aesthetic
+    return 'light'; // default to formal light editorial theme
   });
 
   useEffect(() => {

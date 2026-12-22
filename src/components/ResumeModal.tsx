@@ -1,18 +1,14 @@
-import React, { useState } from 'react';
-import { PERSONAL_INFO, EXPERIENCES, EDUCATION_DATA, CERTIFICATIONS, SKILL_CATEGORIES } from '../data/portfolioData';
-import { 
-  X, 
-  Printer, 
-  Copy, 
-  Check, 
-  Download, 
-  FileText, 
-  ExternalLink, 
-  MapPin, 
-  Mail, 
-  Linkedin, 
-  Github 
-} from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import {
+  PERSONAL_INFO,
+  SKILL_CATEGORIES,
+  EXPERIENCES,
+  EDUCATION_DATA,
+  CERTIFICATIONS,
+  RESEARCH_PROJECTS,
+  SITE_CONFIG,
+} from '../data/portfolioData';
+import { X, Printer, Copy, Check, Download } from 'lucide-react';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -22,263 +18,271 @@ interface ResumeModalProps {
 export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
   const [copied, setCopied] = useState(false);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    document.body.classList.add('cv-modal-open');
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.body.classList.remove('cv-modal-open');
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
-  const handlePrint = () => {
-    window.print();
-  };
+  const thesis = RESEARCH_PROJECTS.find((p) => p.id === 'final-year-thesis');
 
   const handleCopyMarkdown = () => {
-    const resumeText = `
-# HABEEB AMOO
-Data Analyst | Agricultural Economics Research
-Ilorin, Kwara State, Nigeria | ${PERSONAL_INFO.email} | ${PERSONAL_INFO.linkedin} | ${PERSONAL_INFO.github}
+    const skillLines = SKILL_CATEGORIES.map(
+      (cat) => `- ${cat.title}: ${cat.skills.map((s) => s.name).join(', ')}`
+    ).join('\n');
 
-## PROFESSIONAL SUMMARY
-${PERSONAL_INFO.summary}
+    const expLines = EXPERIENCES.map(
+      (exp) =>
+        `### ${exp.role} — ${exp.organization}${exp.platforms ? ` (${exp.platforms})` : ''}\n${exp.period} | ${exp.location}\n${exp.description.map((b) => `- ${b}`).join('\n')}`
+    ).join('\n\n');
 
-## TECHNICAL SKILLS & TOOLS
-- Data Analysis & Stats: Python (Pandas, NumPy, Matplotlib, Seaborn), SQL, Advanced Excel (Pivot Tables, VLOOKUP/XLOOKUP, Descriptive Statistics), Exploratory Data Analysis (EDA), Econometric Modeling
-- Data Engineering & Prep: Data Cleaning, Data Wrangling, Missing Value Imputation, Data Annotation, Quality Assurance (QA)
-- Tools & Platforms: Jupyter Notebooks, Google Colab, Git/GitHub, uTest, Prism Labeller
-- Core Competencies: Quantitative Research, Survey Design, Technical Report Writing, Data Storytelling, Cross-Functional Collaboration
+    const certLines = CERTIFICATIONS.map(
+      (c) => `- ${c.title} — ${c.issuer}${c.period ? ` (${c.period})` : ''}`
+    ).join('\n');
 
-## ACADEMIC FINAL YEAR PROJECT & RESEARCH
-Lead Student Researcher — Department of Agricultural Economics, University of Ilorin
-Project Title: Empirical Economic Analysis & Predictive Data Modeling in Agricultural Production
-- Conducted comprehensive quantitative research analyzing historical production datasets, input-output ratios, and price volatility across local agricultural markets.
-- Engineered clean, structured datasets by aggregating survey responses and historical market records, handling missing data and outliers using Python (Pandas) and Excel.
-- Applied econometric and statistical modeling techniques (regression analysis, descriptive statistics, correlation matrices) to evaluate factor productivity and economic efficiency.
-- Developed clear data visualizations (histograms, scatter plots, trend lines) using Matplotlib and Seaborn to communicate complex econometric findings to academic reviewers.
-- Authored a rigorous final technical project report outlining empirical findings, policy implications, and data-backed recommendations for smallholder farm managers.
+    const text = [
+      `# ${PERSONAL_INFO.name.toUpperCase()}`,
+      PERSONAL_INFO.tagline,
+      `${PERSONAL_INFO.location} | ${PERSONAL_INFO.email} | ${PERSONAL_INFO.linkedin} | ${PERSONAL_INFO.github}`,
+      '',
+      '## PROFESSIONAL SUMMARY',
+      PERSONAL_INFO.summary,
+      '',
+      '## TECHNICAL SKILLS',
+      skillLines,
+      '',
+      '## EXPERIENCE & RESEARCH',
+      expLines,
+      '',
+      '## EDUCATION',
+      `${EDUCATION_DATA.degree} — ${EDUCATION_DATA.institution}, ${EDUCATION_DATA.location} (${EDUCATION_DATA.expectedCompletion || EDUCATION_DATA.level})`,
+      `Coursework: ${EDUCATION_DATA.coursework.join(', ')}`,
+      '',
+      '## CERTIFICATIONS & TRAINING',
+      certLines,
+    ].join('\n');
 
-## EXPERIENCE & KEY PROJECTS
-Data Analyst & AI Annotator (Freelance / Remote) | May 2025 – Present
-Platforms: uTest, GoTranscript, Prism Labeller
-- Cleaned, labeled, and structured unstructured datasets (image, text, and numerical) for computer vision and machine learning model training workflows.
-- Performed stringent Quality Assurance (QA) testing on high-volume datasets, maintaining over 95% accuracy standards across platform benchmarks.
-- Automated text processing and dataset formatting using Python string formatting routines and list manipulation functions.
-
-Data & Research Contributor | March 2026 – May 2026
-AgroSpeak AI & Green Hub Project
-- Collaborated on the design of a low-budget mobile diagnostic concept for crop disease identification, structuring sample dataset inputs for field testing.
-- Designed survey instruments and structured data collection schemes to assess technology adoption rates among agricultural producers.
-- Translated analytical insights and technical requirements into structured proposal documentation and visual presentation slides.
-
-## EDUCATION
-Bachelor of Agriculture (B.Agric.) in Agricultural Economics — Final Year / 500 Level
-University of Ilorin, Kwara State, Nigeria
-Relevant Coursework: Quantitative Methods, Applied Econometrics, Operations Research, Farm Management & Production Economics, Research Methodology, Computer Applications in Agriculture.
-
-## CERTIFICATIONS & TRAINING
-- Fullstack & Data Track Development – Osun Digital Inclusion and Bridge Program
-- Data Annotation & Quality Assurance Specialist – uTest Academy & Prism Labeller Platform Certification
-`;
-
-    navigator.clipboard.writeText(resumeText.trim());
+    navigator.clipboard?.writeText(text).catch(() => {});
     setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+    setTimeout(() => setCopied(false), 2400);
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm overflow-y-auto animate-in fade-in duration-200">
-      <div className="relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-stone-900 border border-stone-800 rounded-3xl shadow-2xl overflow-hidden my-auto">
-        
-        {/* Modal Top Action Bar */}
-        <div className="flex items-center justify-between px-6 py-4 bg-stone-950 border-b border-stone-800 shrink-0">
-          <div className="flex items-center gap-2">
-            <FileText className="w-5 h-5 text-emerald-400" />
-            <span className="font-bold text-stone-100 text-sm">Habeeb Amoo — Curriculum Vitae</span>
-          </div>
+    <div
+      className="cv-print-root fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-xs overflow-y-auto"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${PERSONAL_INFO.name} Curriculum Vitae`}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="cv-print-dialog relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-white border border-stone-300 rounded-md shadow-2xl overflow-hidden my-auto">
+        {/* Chrome Toolbar (hidden on print) */}
+        <div className="print:hidden flex items-center justify-between gap-3 px-5 py-3.5 bg-[#1a1917] text-[#f2efe9] border-b border-stone-800 shrink-0">
+          <span className="font-serif text-sm font-medium truncate">
+            {PERSONAL_INFO.name} — Curriculum Vitae
+          </span>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <button
-              onClick={handleCopyMarkdown}
+              type="button"
               id="resume-copy-btn"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-200 hover:text-white transition-all cursor-pointer"
-              title="Copy resume text to clipboard"
+              onClick={handleCopyMarkdown}
+              className="inline-flex items-center gap-1.5 h-8 px-3 rounded-sm border border-stone-700 bg-stone-900 hover:bg-stone-800 text-xs text-stone-200 cursor-pointer"
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copied ? 'Copied Text' : 'Copy Text'}</span>
+              {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+              <span className="hidden sm:inline">{copied ? 'Copied' : 'Copy Text'}</span>
             </button>
 
+            {SITE_CONFIG.resumePdfUrl && (
+              <a
+                href={SITE_CONFIG.resumePdfUrl}
+                download
+                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-sm border border-stone-700 bg-stone-900 hover:bg-stone-800 text-xs text-stone-200"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Download PDF</span>
+              </a>
+            )}
+
             <button
-              onClick={handlePrint}
+              type="button"
               id="resume-print-btn"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white shadow transition-all cursor-pointer"
+              onClick={() => window.print()}
+              className="inline-flex items-center gap-1.5 h-8 px-3 rounded-sm bg-[#14532d] hover:bg-[#166534] text-xs font-medium text-white cursor-pointer"
             >
-              <Printer className="w-3.5 h-3.5" />
+              <Printer className="h-3.5 w-3.5" />
               <span>Print / Save PDF</span>
             </button>
 
             <button
-              onClick={onClose}
+              type="button"
               id="resume-close-btn"
-              className="p-1.5 rounded-lg bg-stone-900 text-stone-400 hover:text-white hover:bg-stone-800 transition-colors ml-2 cursor-pointer"
-              aria-label="Close modal"
+              onClick={onClose}
+              aria-label="Close curriculum vitae"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-sm text-stone-400 hover:text-white hover:bg-stone-800 cursor-pointer ml-1"
             >
-              <X className="w-5 h-5" />
+              <X className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-        {/* Scrollable Printable Document Container */}
-        <div className="overflow-y-auto p-6 sm:p-10 bg-white text-stone-900 font-sans print:p-0 print:m-0 print:text-black">
-          
+        {/* Dynamic Printable A4 CV Body */}
+        <div className="cv-print-body overflow-y-auto p-8 sm:p-12 bg-white text-[#1a1917] font-sans">
           {/* Header */}
-          <div className="text-center pb-6 border-b-2 border-emerald-900/40">
-            <h1 className="text-3xl font-extrabold tracking-tight text-stone-950 uppercase">
-              HABEEB AMOO
+          <header className="pb-5 border-b-2 border-[#14532d] text-center print-avoid-break">
+            <h1 className="font-serif text-3xl font-semibold tracking-tight text-[#1a1917]">
+              {PERSONAL_INFO.name}
             </h1>
-            <p className="text-sm font-semibold text-emerald-800 mt-1">
-              Data Analyst | Agricultural Economics Research
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#14532d] mt-1">
+              {PERSONAL_INFO.tagline}
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-stone-700 mt-2 font-mono">
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-stone-600 mt-2.5">
               <span>{PERSONAL_INFO.location}</span>
-              <span>•</span>
-              <a href={`mailto:${PERSONAL_INFO.email}`} className="text-emerald-700 hover:underline">
+              <span>·</span>
+              <a href={`mailto:${PERSONAL_INFO.email}`} className="hover:underline text-[#14532d]">
                 {PERSONAL_INFO.email}
               </a>
-              <span>•</span>
-              <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noopener noreferrer" className="text-emerald-700 hover:underline">
-                linkedin.com/in/habeeb-amoo
+              <span>·</span>
+              <a
+                href={PERSONAL_INFO.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline text-[#14532d]"
+              >
+                linkedin.com/in/{PERSONAL_INFO.linkedinUsername}
               </a>
-              <span>•</span>
-              <a href={PERSONAL_INFO.github} target="_blank" rel="noopener noreferrer" className="text-emerald-700 hover:underline">
-                github.com/cryptonexus001
+              <span>·</span>
+              <a
+                href={PERSONAL_INFO.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline text-[#14532d]"
+              >
+                github.com/{PERSONAL_INFO.githubUsername}
               </a>
             </div>
-          </div>
+          </header>
 
-          {/* Section: Professional Summary */}
-          <div className="mt-6 space-y-2">
-            <h2 className="text-xs font-bold font-mono tracking-widest text-emerald-900 uppercase border-b border-stone-300 pb-1">
-              PROFESSIONAL SUMMARY
+          {/* Summary */}
+          <section className="mt-6 print-avoid-break">
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#14532d] border-b border-stone-300 pb-1 mb-2 font-sans">
+              Professional Summary
             </h2>
-            <p className="text-xs text-stone-800 leading-relaxed text-justify">
-              {PERSONAL_INFO.summary}
+            <p className="text-xs leading-relaxed text-stone-800">{PERSONAL_INFO.summary}</p>
+          </section>
+
+          {/* Education */}
+          <section className="mt-6 print-avoid-break">
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#14532d] border-b border-stone-300 pb-1 mb-2 font-sans">
+              Education
+            </h2>
+            <div className="flex flex-wrap justify-between items-baseline gap-2 text-xs">
+              <strong className="font-semibold text-[#1a1917]">{EDUCATION_DATA.degree}</strong>
+              <span className="text-stone-600 tabular-nums">
+                {EDUCATION_DATA.expectedCompletion || EDUCATION_DATA.level}
+              </span>
+            </div>
+            <p className="text-xs text-stone-700 mt-0.5">
+              {EDUCATION_DATA.institution}, {EDUCATION_DATA.location}
             </p>
-          </div>
+            <p className="text-[11px] text-stone-700 mt-1 leading-relaxed">
+              <strong className="font-semibold text-[#1a1917]">Relevant Coursework:</strong>{' '}
+              {EDUCATION_DATA.coursework.join(', ')}.
+            </p>
+          </section>
 
-          {/* Section: Technical Skills & Tools */}
-          <div className="mt-6 space-y-2.5">
-            <h2 className="text-xs font-bold font-mono tracking-widest text-emerald-900 uppercase border-b border-stone-300 pb-1">
-              TECHNICAL SKILLS & TOOLS
-            </h2>
-            <div className="text-xs space-y-1.5 text-stone-800">
-              <div>
-                <strong className="text-stone-950 font-semibold">Data Analysis & Stats:</strong> Python (Pandas, NumPy, Matplotlib, Seaborn), SQL, Advanced Excel (Pivot Tables, VLOOKUP/XLOOKUP, Descriptive Statistics), Exploratory Data Analysis (EDA), Econometric Modeling
+          {/* Research Highlight */}
+          {thesis && (
+            <section className="mt-6 print-avoid-break">
+              <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#14532d] border-b border-stone-300 pb-1 mb-2 font-sans">
+                Featured Research
+              </h2>
+              <div className="flex flex-wrap justify-between items-baseline gap-2 text-xs">
+                <strong className="font-semibold text-[#1a1917]">{thesis.title}</strong>
+                <span className="text-stone-600">{thesis.timeline}</span>
               </div>
-              <div>
-                <strong className="text-stone-950 font-semibold">Data Engineering & Prep:</strong> Data Cleaning, Data Wrangling, Missing Value Imputation, Data Annotation, Quality Assurance (QA)
-              </div>
-              <div>
-                <strong className="text-stone-950 font-semibold">Tools & Platforms:</strong> Jupyter Notebooks, Google Colab, Git/GitHub, uTest, Prism Labeller
-              </div>
-              <div>
-                <strong className="text-stone-950 font-semibold">Core Competencies:</strong> Quantitative Research, Survey Design, Technical Report Writing, Data Storytelling, Cross-Functional Collaboration
-              </div>
-            </div>
-          </div>
-
-          {/* Section: Academic Final Year Project & Research */}
-          <div className="mt-6 space-y-2.5">
-            <h2 className="text-xs font-bold font-mono tracking-widest text-emerald-900 uppercase border-b border-stone-300 pb-1">
-              ACADEMIC FINAL YEAR PROJECT & RESEARCH
-            </h2>
-            
-            <div>
-              <div className="flex justify-between items-baseline text-xs">
-                <span className="font-bold text-stone-950">Lead Student Researcher</span>
-                <span className="text-stone-600 italic">Department of Agricultural Economics, University of Ilorin</span>
-              </div>
-              <p className="text-xs font-semibold text-emerald-900 italic mt-0.5">
-                Project Title: Empirical Economic Analysis & Predictive Data Modeling in Agricultural Production
+              <p className="text-[11px] italic text-stone-600 mt-0.5">
+                {thesis.role} — {thesis.institution}
               </p>
-              <ul className="mt-2 space-y-1 text-xs text-stone-800 list-disc list-outside pl-4">
-                <li>Conducted comprehensive quantitative research analyzing historical production datasets, input-output ratios, and price volatility across local agricultural markets.</li>
-                <li>Engineered clean, structured datasets by aggregating survey responses and historical market records, handling missing data and outliers using Python (Pandas) and Excel.</li>
-                <li>Applied econometric and statistical modeling techniques (regression analysis, descriptive statistics, correlation matrices) to evaluate factor productivity and economic efficiency.</li>
-                <li>Developed clear data visualizations (histograms, scatter plots, trend lines) using Matplotlib and Seaborn to communicate complex econometric findings to academic reviewers.</li>
-                <li>Authored a rigorous final technical project report outlining empirical findings, policy implications, and data-backed recommendations for smallholder farm managers.</li>
-              </ul>
-            </div>
-          </div>
+              <p className="text-xs leading-relaxed text-stone-800 mt-1.5">{thesis.abstract}</p>
+            </section>
+          )}
 
-          {/* Section: Experience & Key Projects */}
-          <div className="mt-6 space-y-4">
-            <h2 className="text-xs font-bold font-mono tracking-widest text-emerald-900 uppercase border-b border-stone-300 pb-1">
-              EXPERIENCE & KEY PROJECTS
+          {/* Experience */}
+          <section className="mt-6">
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#14532d] border-b border-stone-300 pb-1 mb-3 font-sans">
+              Experience &amp; Applied Projects
             </h2>
-
-            <div>
-              <div className="flex justify-between items-baseline text-xs">
-                <span className="font-bold text-stone-950">Data Analyst & AI Annotator (Freelance / Remote)</span>
-                <span className="text-stone-600 font-mono">May 2025 – Present</span>
-              </div>
-              <p className="text-xs text-stone-600 italic">Platforms: uTest, GoTranscript, Prism Labeller</p>
-              <ul className="mt-1.5 space-y-1 text-xs text-stone-800 list-disc list-outside pl-4">
-                <li>Cleaned, labeled, and structured unstructured datasets (image, text, and numerical) for computer vision and machine learning model training workflows.</li>
-                <li>Performed stringent Quality Assurance (QA) testing on high-volume datasets, maintaining over 95% accuracy standards across platform benchmarks.</li>
-                <li>Automated text processing and dataset formatting using Python string formatting routines and list manipulation functions.</li>
-              </ul>
+            <div className="space-y-4">
+              {EXPERIENCES.map((exp) => (
+                <div key={exp.id} className="print-avoid-break">
+                  <div className="flex flex-wrap justify-between items-baseline gap-2 text-xs">
+                    <strong className="font-semibold text-[#1a1917]">{exp.role}</strong>
+                    <span className="text-stone-600 tabular-nums">{exp.period}</span>
+                  </div>
+                  <p className="text-[11px] italic text-stone-600 mt-0.5">
+                    {exp.organization}
+                    {exp.platforms ? ` (${exp.platforms})` : ''} · {exp.location}
+                  </p>
+                  <ul className="mt-1.5 space-y-1 text-xs text-stone-800 list-disc list-outside pl-4 leading-relaxed">
+                    {exp.description.map((bullet, idx) => (
+                      <li key={idx}>{bullet}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
+          </section>
 
-            <div>
-              <div className="flex justify-between items-baseline text-xs">
-                <span className="font-bold text-stone-950">Data & Research Contributor</span>
-                <span className="text-stone-600 font-mono">March 2026 – May 2026</span>
-              </div>
-              <p className="text-xs text-stone-600 italic">AgroSpeak AI & Green Hub Project</p>
-              <ul className="mt-1.5 space-y-1 text-xs text-stone-800 list-disc list-outside pl-4">
-                <li>Collaborated on the design of a low-budget mobile diagnostic concept for crop disease identification, structuring sample dataset inputs for field testing.</li>
-                <li>Designed survey instruments and structured data collection schemes to assess technology adoption rates among agricultural producers.</li>
-                <li>Translated analytical insights and technical requirements into structured proposal documentation and visual presentation slides.</li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Section: Education */}
-          <div className="mt-6 space-y-2">
-            <h2 className="text-xs font-bold font-mono tracking-widest text-emerald-900 uppercase border-b border-stone-300 pb-1">
-              EDUCATION
+          {/* Skills */}
+          <section className="mt-6 print-avoid-break">
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#14532d] border-b border-stone-300 pb-1 mb-2 font-sans">
+              Technical Skills &amp; Tools
             </h2>
-            <div>
-              <div className="flex justify-between items-baseline text-xs">
-                <span className="font-bold text-stone-950">Bachelor of Agriculture (B.Agric.) in Agricultural Economics</span>
-                <span className="text-stone-600 font-mono">Final Year / 500 Level</span>
-              </div>
-              <p className="text-xs text-stone-700">University of Ilorin, Kwara State, Nigeria</p>
-              <p className="text-xs text-stone-800 mt-1">
-                <strong className="font-semibold text-stone-950">Relevant Coursework:</strong> Quantitative Methods, Applied Econometrics, Operations Research, Farm Management & Production Economics, Research Methodology, Computer Applications in Agriculture.
-              </p>
+            <div className="space-y-1.5 text-xs text-stone-800">
+              {SKILL_CATEGORIES.map((cat) => (
+                <p key={cat.category} className="leading-relaxed">
+                  <strong className="font-semibold text-[#1a1917]">{cat.title}:</strong>{' '}
+                  {cat.skills.map((s) => `${s.name} (${s.tools.join(', ')})`).join('; ')}.
+                </p>
+              ))}
             </div>
-          </div>
+          </section>
 
-          {/* Section: Certifications & Training */}
-          <div className="mt-6 space-y-2">
-            <h2 className="text-xs font-bold font-mono tracking-widest text-emerald-900 uppercase border-b border-stone-300 pb-1">
-              CERTIFICATIONS & TRAINING
+          {/* Certifications */}
+          <section className="mt-6 print-avoid-break">
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#14532d] border-b border-stone-300 pb-1 mb-2 font-sans">
+              Certifications &amp; Training
             </h2>
-            <ul className="text-xs text-stone-800 space-y-1 list-disc list-outside pl-4">
-              <li><strong className="text-stone-950 font-semibold">Fullstack & Data Track Development</strong> – Osun Digital Inclusion and Bridge Program</li>
-              <li><strong className="text-stone-950 font-semibold">Data Annotation & Quality Assurance Specialist</strong> – uTest Academy & Prism Labeller Platform Certification</li>
+            <ul className="space-y-1 text-xs text-stone-800 list-disc list-outside pl-4">
+              {CERTIFICATIONS.map((cert) => (
+                <li key={cert.title}>
+                  <strong className="font-semibold text-[#1a1917]">{cert.title}</strong> — {cert.issuer}
+                  {cert.period ? ` (${cert.period})` : ''}
+                </li>
+              ))}
             </ul>
-          </div>
-
+            <p className="text-[11px] italic text-stone-600 mt-4">
+              References available upon request.
+            </p>
+          </section>
         </div>
-
-        {/* Modal Footer */}
-        <div className="px-6 py-4 bg-stone-950 border-t border-stone-800 flex items-center justify-between text-xs text-stone-400 shrink-0">
-          <span>Official Resume of Habeeb Amoo</span>
-          <button
-            onClick={onClose}
-            className="px-4 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 transition-colors cursor-pointer"
-          >
-            Close Viewer
-          </button>
-        </div>
-
       </div>
     </div>
   );

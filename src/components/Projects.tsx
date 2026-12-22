@@ -1,173 +1,150 @@
 import React, { useState } from 'react';
-import { RESEARCH_PROJECTS, PERSONAL_INFO } from '../data/portfolioData';
-import { 
-  FolderGit2, 
-  Github, 
-  ArrowUpRight
-} from 'lucide-react';
+import { RESEARCH_PROJECTS } from '../data/portfolioData';
+import { ArrowUpRight, Mail } from 'lucide-react';
 
 export const Projects: React.FC = () => {
-  const [activeFilter, setActiveFilter] = useState<'all' | 'academic' | 'agritech' | 'ai'>('all');
+  const [activeFilter, setActiveFilter] = useState<'all' | 'agritech' | 'ai'>('all');
 
-  const filteredProjects = RESEARCH_PROJECTS.filter(project => {
-    if (activeFilter === 'academic') return project.id === 'final-year-thesis';
-    if (activeFilter === 'agritech') return project.id === 'agrospeak-ai' || project.id === 'price-volatility-analyzer';
-    if (activeFilter === 'ai') return project.id === 'ai-data-annotation-pipeline' || project.id === 'agrospeak-ai';
-    return true;
+  // Exclude featured thesis so it isn't duplicated right beneath ResearchShowcase
+  const appliedProjects = RESEARCH_PROJECTS.filter((p) => p.id !== 'final-year-thesis');
+
+  const filteredProjects = appliedProjects.filter((project) => {
+    if (activeFilter === 'all') return true;
+    return project.category === activeFilter;
   });
 
+  const filters: { id: 'all' | 'agritech' | 'ai'; label: string }[] = [
+    { id: 'all', label: `All Initiatives (${appliedProjects.length})` },
+    { id: 'agritech', label: 'AgriTech & Econometrics' },
+    { id: 'ai', label: 'AI Data & QA' },
+  ];
+
   return (
-    <section id="projects" className="py-24 bg-stone-100/40 dark:bg-stone-900/40 relative border-b border-stone-200 dark:border-stone-800/80 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/80 border border-emerald-300 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-400 text-xs font-mono mb-3">
-            <FolderGit2 className="w-3.5 h-3.5" />
-            <span>PROJECTS & RESEARCH INITIATIVES</span>
+    <section id="projects" className="py-20 sm:py-24 bg-[var(--surface-subtle)]/40 border-b border-[var(--border-hairline)]">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div className="max-w-xl space-y-2">
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--accent-ink)]">
+              Selected Applied Work
+            </p>
+            <h2 className="font-serif text-3xl sm:text-[2.15rem] font-semibold tracking-tight text-[var(--text-primary)] leading-tight">
+              Projects &amp; Data Pipelines
+            </h2>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-stone-900 dark:text-stone-100 tracking-tight">
-            Key Projects & Applied Data Pipelines
-          </h2>
-          <p className="mt-3 text-base sm:text-lg text-stone-600 dark:text-stone-400 max-w-2xl">
-            Applied analytics, econometric modeling, mobile diagnostics research, and machine learning dataset curation.
-          </p>
+
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-[var(--border-hairline)] pb-1">
+            {filters.map((f) => {
+              const isActive = activeFilter === f.id;
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => setActiveFilter(f.id)}
+                  className={`relative pb-1.5 text-xs sm:text-sm transition-colors cursor-pointer ${
+                    isActive
+                      ? 'font-medium text-[var(--text-primary)]'
+                      : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  {f.label}
+                  {isActive && (
+                    <span className="absolute inset-x-0 -bottom-[5px] h-[2px] bg-[var(--accent-primary)]" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Filter Controls */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
-          <button
-            onClick={() => setActiveFilter('all')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-              activeFilter === 'all'
-                ? 'bg-emerald-600 text-white shadow-md'
-                : 'bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:text-stone-950 dark:hover:text-stone-200 shadow-sm'
-            }`}
-          >
-            All Work ({RESEARCH_PROJECTS.length})
-          </button>
-          <button
-            onClick={() => setActiveFilter('academic')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-              activeFilter === 'academic'
-                ? 'bg-emerald-600 text-white shadow-md'
-                : 'bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:text-stone-950 dark:hover:text-stone-200 shadow-sm'
-            }`}
-          >
-            Academic Research
-          </button>
-          <button
-            onClick={() => setActiveFilter('agritech')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-              activeFilter === 'agritech'
-                ? 'bg-emerald-600 text-white shadow-md'
-                : 'bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:text-stone-950 dark:hover:text-stone-200 shadow-sm'
-            }`}
-          >
-            AgriTech & Econometrics
-          </button>
-          <button
-            onClick={() => setActiveFilter('ai')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-              activeFilter === 'ai'
-                ? 'bg-emerald-600 text-white shadow-md'
-                : 'bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:text-stone-950 dark:hover:text-stone-200 shadow-sm'
-            }`}
-          >
-            AI Data & Annotation
-          </button>
-        </div>
-
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Clean Structured Case Study Rows */}
+        <div className="divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
           {filteredProjects.map((project) => (
-            <div
+            <article
               key={project.id}
-              className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-stone-950/80 border border-stone-200 dark:border-stone-800/90 hover:border-emerald-500/50 dark:hover:border-emerald-700/50 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between group"
+              className="py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
             >
-              <div>
-                {/* Top Badge Strip */}
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="px-2.5 py-1 rounded-md bg-stone-100 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-emerald-700 dark:text-emerald-400 text-[11px] font-mono font-medium">
-                    {project.subtitle}
-                  </span>
-                  <span className="text-xs text-stone-500 font-mono">
-                    {project.timeline}
-                  </span>
-                </div>
-
-                {/* Title */}
-                <h3 className="text-xl font-bold text-stone-900 dark:text-stone-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-300 transition-colors mb-2">
+              {/* Left Meta Column */}
+              <div className="lg:col-span-4 space-y-2">
+                <p className="text-xs text-[var(--accent-ink)] font-medium">{project.subtitle}</p>
+                <h3 className="font-serif text-xl sm:text-[1.35rem] font-semibold text-[var(--text-primary)] leading-snug">
                   {project.title}
                 </h3>
-
-                {/* Institution & Role */}
-                <p className="text-xs text-stone-500 dark:text-stone-400 mb-4 flex items-center gap-1.5">
-                  <span className="font-semibold text-stone-700 dark:text-stone-300">{project.role}</span>
-                  <span>•</span>
-                  <span>{project.institution}</span>
+                <p className="text-xs text-[var(--text-muted)]">
+                  {project.role} · {project.timeline}
                 </p>
+                <p className="text-xs text-[var(--text-muted)]">{project.institution}</p>
 
-                {/* Abstract snippet */}
-                <p className="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed mb-5">
+                {/* Metrics Row */}
+                <dl className="pt-4 grid grid-cols-3 gap-3 border-t border-[var(--border-hairline)]/80 mt-4">
+                  {project.metrics.map((m) => (
+                    <div key={m.label}>
+                      <dd className="font-mono text-xs sm:text-sm font-medium text-[var(--text-primary)] tabular-nums">
+                        {m.value}
+                      </dd>
+                      <dt className="text-[11px] text-[var(--text-muted)] leading-snug mt-0.5">
+                        {m.label}
+                      </dt>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+
+              {/* Right Narrative Column */}
+              <div className="lg:col-span-8 space-y-4">
+                <p className="text-sm sm:text-[15px] leading-[1.68] text-[var(--text-secondary)] max-w-[68ch]">
                   {project.abstract}
                 </p>
 
-                {/* Key Metrics / Highlights */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-5">
-                  {project.metrics.map((m, mIdx) => (
-                    <div key={mIdx} className="p-2.5 rounded-xl bg-stone-50 dark:bg-stone-900/60 border border-stone-200 dark:border-stone-800/80 text-center shadow-inner">
-                      <div className="text-xs sm:text-sm font-mono font-bold text-emerald-600 dark:text-emerald-400 truncate">
-                        {m.value}
-                      </div>
-                      <div className="text-[10px] text-stone-500 dark:text-stone-400 truncate mt-0.5">
-                        {m.label}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Bottom: Tech Stack & Actions */}
-              <div>
-                <div className="pt-4 border-t border-stone-200 dark:border-stone-800/80 flex flex-wrap gap-1.5 mb-5">
-                  {project.tools.map((tool, tIdx) => (
-                    <span
-                      key={tIdx}
-                      className="text-[10px] font-mono px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-900 text-stone-600 dark:text-stone-400 border border-stone-200 dark:border-stone-800"
-                    >
-                      {tool}
-                    </span>
-                  ))}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-1 text-xs sm:text-[13px] leading-relaxed">
+                  <div className="space-y-1">
+                    <h4 className="font-semibold text-[var(--text-primary)] uppercase tracking-[0.08em] text-[11px]">
+                      Problem Addressed
+                    </h4>
+                    <p className="text-[var(--text-muted)]">{project.problem}</p>
+                  </div>
+                  <div className="space-y-1">
+                    <h4 className="font-semibold text-[var(--text-primary)] uppercase tracking-[0.08em] text-[11px]">
+                      Key Outcome
+                    </h4>
+                    <p className="text-[var(--text-muted)]">{project.keyFindings[0]}</p>
+                  </div>
                 </div>
 
-                <div className="flex items-center justify-between">
-                  <a
-                    href={project.githubUrl || PERSONAL_INFO.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs text-stone-700 dark:text-stone-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors font-medium"
-                  >
-                    <Github className="w-3.5 h-3.5" />
-                    <span>View Repository (cryptonexus001)</span>
-                    <ArrowUpRight className="w-3 h-3 text-stone-400 dark:text-stone-500" />
-                  </a>
+                {project.caveat && (
+                  <p className="text-xs italic text-[var(--text-muted)]">
+                    Note: {project.caveat}
+                  </p>
+                )}
 
-                  {project.id === 'final-year-thesis' && (
+                <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[var(--border-hairline)]/70">
+                  <p className="text-xs text-[var(--text-muted)]">
+                    {project.tools.join(' · ')}
+                  </p>
+
+                  {project.repoUrl ? (
                     <a
-                      href="#research"
-                      className="inline-flex items-center gap-1 text-xs text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 font-semibold"
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent-ink)] hover:underline shrink-0"
                     >
-                      <span>Read Thesis Details →</span>
+                      <span>View Repository</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  ) : (
+                    <a
+                      href="#contact"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent-ink)] hover:underline shrink-0"
+                    >
+                      <Mail className="h-3.5 w-3.5" />
+                      <span>Artifacts on request</span>
                     </a>
                   )}
                 </div>
               </div>
-
-            </div>
+            </article>
           ))}
         </div>
-
       </div>
     </section>
   );
